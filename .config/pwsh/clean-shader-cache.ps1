@@ -1,7 +1,7 @@
 <#
-.EXECUTE
+.EXECUTE (on WSL)
     powershell.exe
-    powershell -ExecutionPolicy Bypass -File .\clear-shader-cache.ps1
+    powershell -ExecutionPolicy Bypass -File .\clean-shader-cache.ps1
 
 .SYNOPSIS
     NVIDIA / DirectX Shader Cache Cleanup
@@ -12,10 +12,10 @@
 
 .EXECUTION
     削除対象を確認する (削除しない)
-    .\clear-shader-cache.ps1 -WhatIf
+    .\clean-shader-cache.ps1 -WhatIf
 
     削除する
-    .\clear-shader-cache.ps1
+    .\clean-shader-cache.ps1
 
 .TARGET FOLDERS
     DirectX:
