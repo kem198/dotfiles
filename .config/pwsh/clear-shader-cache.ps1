@@ -1,4 +1,8 @@
 <#
+.EXECUTE
+    powershell.exe
+    powershell -ExecutionPolicy Bypass -File .\clear-shader-cache.ps1
+
 .SYNOPSIS
     NVIDIA / DirectX Shader Cache Cleanup
 
@@ -27,7 +31,6 @@
       %LOCALAPPDATA%\NVIDIA Corporation\NV_Cache
 
 .REFERENCES
-
     参考記事:
     https://gaming-st.com/trouble-settings/shader-cache-delete-nvidia-amd-steam/
 #>
