@@ -1,7 +1,6 @@
 <#
 .EXECUTE (on WSL)
-    powershell.exe
-    powershell -ExecutionPolicy Bypass -File .\clean-shader-cache.ps1
+    powershell.exe -ExecutionPolicy Bypass -File "$(wslpath -w "$PWD/clean-shader-cache.ps1")"
 
 .SYNOPSIS
     NVIDIA / DirectX Shader Cache Cleanup

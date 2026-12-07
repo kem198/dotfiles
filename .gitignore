@@ -37,6 +37,7 @@
 !.config/git/config
 !.config/git/ignore
 !.config/git/local.example
+!.config/pwsh/clean-browser-cache.ps1
 !.config/pwsh/clean-shader-cache.ps1
 !.config/pwsh/clean-temp.ps1
 !.config/sheldon/plugins.toml

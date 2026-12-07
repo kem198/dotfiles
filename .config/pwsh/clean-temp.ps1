@@ -1,23 +1,51 @@
+
 <#
 .EXECUTE (on WSL)
-    powershell.exe
-    powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1
+    powershell.exe -ExecutionPolicy Bypass -File .\clean-temp.ps1
 #>
-
-
 
 #Requires -Version 5.1
 
 $ErrorActionPreference = "Continue"
 
-# 管理者権限の確認
+# ========================================
+# Administrator elevation
+# ========================================
+
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+
 $isAdmin = $principal.IsInRole(
     [Security.Principal.WindowsBuiltInRole]::Administrator
 )
 
-Write-Host "Administrator: $isAdmin" -ForegroundColor Cyan
+if (-not $isAdmin) {
+    Write-Host "Requesting administrator privileges..." -ForegroundColor Yellow
+
+    $arguments = '-NoLogo -NoProfile -NoExit -ExecutionPolicy Bypass -File "{0}"' -f $PSCommandPath
+
+    try {
+        $process = Start-Process `
+            -FilePath "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" `
+            -Verb RunAs `
+            -ArgumentList $arguments `
+            -WorkingDirectory $env:TEMP `
+            -Wait `
+            -PassThru
+
+        exit $process.ExitCode
+    }
+    catch {
+        Write-Error "Administrator elevation failed: $($_.Exception.Message)"
+        exit 1
+    }
+}
+
+Write-Host "Administrator: True" -ForegroundColor Green
+
+# ========================================
+# Cleanup
+# ========================================
 
 function Clean-Directory {
     param([string]$Path)
@@ -58,11 +86,11 @@ function Clean-Directory {
     Write-Host "Failed:  $failed" -ForegroundColor Red
 }
 
-if (!$isAdmin) {
-    Write-Warning "管理者権限ではありません。Windows Tempの削除には管理者権限が必要な場合があります。"
-}
+# ========================================
+# Execute
+# ========================================
 
 Clean-Directory $env:TEMP
 Clean-Directory "C:\Windows\Temp"
 
-Write-Host "`nCleanup finished."
+Write-Host "`nCleanup finished." -ForegroundColor Green
