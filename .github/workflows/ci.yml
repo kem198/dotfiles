@@ -78,4 +78,5 @@ jobs:
             .config setup
           ! grep -Eq '^[[:space:]]*env[[:space:]]*$|git config -l' \
             setup/linux/setup.sh
+         ! grep -RIn '^set -x$' setup/linux
           ! grep -Eq 'curl\.exe.*http://' setup/windows/get-apps.ps1
