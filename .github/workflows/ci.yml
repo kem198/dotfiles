@@ -1,46 +1,81 @@
-# Reference:
-# - [ようこそdotfilesの世界へ \#Vim - Qiita](https://qiita.com/yutkat/items/c6c7584d9795799ee164)
-# - [dotfilesのすゝめ | kouki’s blog](https://blog.kmdkuk.com/2022/07/16/dotfilesのすゝめ.html)
-# - [GitHub Actionsを使って、自分用にカスタムしたArch LinuxのISOイメージを作る](https://zenn.dev/inkohx/articles/3dbe67c0db1322)
-# - [コンテナ内でのジョブの実行 - GitHub Docs](https://docs.github.com/ja/actions/using-jobs/running-jobs-in-a-container)
 name: CI
 
-on: push
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  setup-ubuntu:
+  static:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Setup dotfiles
-        run: bash setup/linux/setup.sh
 
-  setup-ubuntu-plane:
-    runs-on: ubuntu-latest
-    container: ubuntu:latest
-    steps:
-      - name: Install sudo
+      - name: Check shell syntax
         run: |
-          apt-get update && apt-get upgrade -y
-          apt-get install -y sudo
-      - name: Install required packages
-        run: |
-          sudo apt-get update && sudo apt-get upgrade -y
-          sudo apt-get install -y curl git
-      - name: Setup dotfiles
-        run: curl -fsSL https://raw.githubusercontent.com/kem198/dotfiles/main/setup/linux/setup.sh | bash
+          bash -n setup/linux/*.sh .local/bin/*
+          shellcheck --severity=error setup/linux/*.sh .local/bin/*
 
-  setup-archlinux:
-    runs-on: ubuntu-latest
-    container: archlinux:base
-    steps:
-      - name: Install sudo
+      - name: Check PowerShell syntax
+        shell: pwsh
         run: |
-          pacman -Syu --noconfirm
-          pacman -S --noconfirm sudo
-      - name: Install required packages
+          $failed = $false
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName,
+              [ref]$tokens,
+              [ref]$errors
+            )
+            if ($errors.Count -gt 0) {
+              $failed = $true
+              $errors | ForEach-Object {
+                Write-Host "$($_.Extent.File):$($_.Extent.StartLineNumber): $($_.Message)"
+              }
+            }
+          }
+          if ($failed) {
+            exit 1
+          }
+
+      - name: Check repository integrity
         run: |
-          sudo pacman -Syu --noconfirm
-          sudo pacman -S --noconfirm curl git
-      - name: Setup dotfiles
-        run: curl -fsSL https://raw.githubusercontent.com/kem198/dotfiles/main/setup/linux/setup.sh | bash
+          test -z "$(grep '^!' .gitignore | sort | uniq -d)"
+          diff \
+            <(git ls-files | sort) \
+            <(grep '^!' .gitignore | grep -vxF '!*/' | sed 's/^!//' | sort)
+
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          inventory = Path("docs/inventory.md").read_text(encoding="utf-8")
+          file_list = inventory.split("## ファイル別一覧", 1)[1].split("## 運用", 1)[0]
+          inventoried = re.findall(r"^\| `([^`]+)` \|", file_list, re.MULTILINE)
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+
+          if sorted(inventoried) != sorted(tracked):
+              raise SystemExit("docs/inventory.md does not match tracked files")
+          PY
+
+          test -f .config/systemd/user/xremap.service.example
+          test -f .config/brewfile/Brewfile
+          test -f setup/linux/install-vscode-extensions.sh
+          ! grep -RInE \
+            'xremap\.service\.sample|setup/macos/Brewfile|dotfiles/\.setup' \
+            .config setup
+          ! grep -Eq '^[[:space:]]*env[[:space:]]*$|git config -l' \
+            setup/linux/setup.sh
+          ! grep -Eq 'curl\.exe.*http://' setup/windows/get-apps.ps1
