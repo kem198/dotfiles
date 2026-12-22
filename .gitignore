@@ -53,6 +53,9 @@
 # .github/
 !.github/workflows/ci.yml
 
+# docs/
+!docs/inventory.md
+
 # .local/
 !.local/bin/acd
 !.local/bin/cj
@@ -95,6 +98,7 @@
 !setup/windows/link.ps1
 
 # /
+!AGENTS.md
 !.gitattributes
 !.gitignore
 !.zshenv
