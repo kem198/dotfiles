@@ -30,9 +30,7 @@ curl.exe -OL https://dforest.watch.impress.co.jp/library/c/changekey/10668/ChgKe
 curl.exe -OL https://github.com/sakura-editor/sakura/releases/download/v2.4.2/sakura-tag-v2.4.2-build4203-a3e63915b-Win32-Release-Installer.zip
 
 # Free Video Compressor v1.0
-# https://www.gigafree.net/media/me/FreeVideoCompressor.html
-# http://www.freevideocompressor.com/
-curl.exe -OL http://file1.softsea.com/download/9a21a475/581d90138b5eb64e91f75495e3a359b7/Video_Utility/freevideocompressor_setup.exe
+# HTTP 配布のため自動ダウンロードしない。必要なら公式配布元を確認して手動で取得する。
 
 # すじこ v4.1
 # http://blog.livedoor.jp/yamma_ma/archives/susico.html

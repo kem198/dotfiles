@@ -10,7 +10,7 @@ function link_systemd {
     # cp
     # .giticonfig.local のテンプレートファイルを作成
     if [ ! -e ~/dotfiles/.config/systemd/user/xremap.service ]; then
-        cp ~/dotfiles/.config/systemd/user/xremap.service.sample ~/dotfiles/.config/systemd/user/xremap.service
+        cp ~/dotfiles/.config/systemd/user/xremap.service.example ~/dotfiles/.config/systemd/user/xremap.service
     fi
 
     # make symlink
