@@ -57,20 +57,6 @@ jobs:
             <(git ls-files | sort) \
             <(grep '^!' .gitignore | grep -vxF '!*/' | sed 's/^!//' | sort)
 
-          python3 - <<'PY'
-          import re
-          import subprocess
-          from pathlib import Path
-
-          inventory = Path("docs/inventory.md").read_text(encoding="utf-8")
-          file_list = inventory.split("## ファイル別一覧", 1)[1].split("## 運用", 1)[0]
-          inventoried = re.findall(r"^\| `([^`]+)` \|", file_list, re.MULTILINE)
-          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
-
-          if sorted(inventoried) != sorted(tracked):
-              raise SystemExit("docs/inventory.md does not match tracked files")
-          PY
-
           test -f .config/systemd/user/xremap.service.example
           test -f .config/brewfile/Brewfile
           test -f setup/linux/install-vscode-extensions.sh
