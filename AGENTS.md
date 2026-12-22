@@ -14,7 +14,7 @@
 
 ## 構成の扱い
 
-- 台帳には状態（`active` / `manual` / `optional` / `legacy` / `review` / `future`）と標準度（`standard` / `additive` / `personal` / `lock-in`）を分けて記録する。
+- 台帳には状態（`active` / `manual` / `optional` / `legacy` / `review` / `future`）と標準度（`standard` / `additive` / `personal` / `lock-in`）を分けて記録する。台帳は対象単位とし、ファイル一覧・ファイル数・更新日は持たない。既存対象の通常のファイル追加・修正では台帳を更新しない。
 - 生成物は生成元、再生成方法、手編集可否を台帳に書く。
 - 言語管理ツールは統一せず、言語ごとに標準寄りの道具を使う。使っていない言語は初期化しない。
 - Windows アプリ取得は winget リポジトリを優先し、Microsoft Store は Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う。直接ダウンロードは例外とする。
