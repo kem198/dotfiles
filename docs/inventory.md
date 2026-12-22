@@ -33,24 +33,24 @@
 | **Git 個人設定 example** | 🟢 `active` | ⚪ `standard` | Windows / WSL / Linux | テンプレート | 生成して自動リンク | — | 可 | 1 | 2024-03-07 | 実ファイルの置き場統一 |
 | **Git 属性** | 🟢 `active` | ⚪ `standard` | 全環境 | 手書き | Git | — | 可 | 1 | 2024-07-26 | 改行方針確認 |
 | **Git 設定** | 🟢 `active` | 🟩 `additive` | Windows / WSL / Linux | 手書き | 自動リンク | — | 可 | 2 | 2026-07-21 | credential helper の OS 差確認 |
-| **GitHub Actions CI** | 🟢 `active` | ⚪ `standard` | GitHub | 手書き | 自動実行 | — | 可 | 1 | 2025-02-02 | 静的検査・整合性確認・一時 HOME のリンク確認へ修正予定 |
-| **Linux セットアップ入口** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2025-05-27 | 情報漏えいと OS 更新分離 |
-| **Linux リンク** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | setup から実行 | — | 可 | 1 | 2024-03-15 | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
-| **Linux 基本パッケージ** | 🟢 `active` | ⚪ `standard` | WSL / Linux | 手書き一覧＋ロジック | setup から実行 | — | 可 | 1 | 2026-09-03 | 一覧分離と PPA 確認 |
+| **GitHub Actions CI** | 🟢 `active` | ⚪ `standard` | GitHub | 手書き | 自動実行 | — | 可 | 1 | 2026-12-22 | 静的検査・整合性確認へ置き換え済み。一時 HOME のリンク確認はリンク安全化と一緒に後続で追加 |
+| **Linux セットアップ入口** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 情報漏えい対策は実施済み。OS 更新分離が残る |
+| **Linux リンク** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | setup から実行 | — | 可 | 1 | 2026-12-22 | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
+| **Linux 基本パッケージ** | 🟢 `active` | ⚪ `standard` | WSL / Linux | 手書き一覧＋ロジック | setup から実行 | — | 可 | 1 | 2026-12-22 | 一覧分離と PPA 確認 |
 | **PowerShell profile** | 🟢 `active` | 🟩 `additive` | Windows | 手書き | 自動リンク | — | 可 | 1 | 2024-07-26 | Windows PowerShell / PowerShell 7 の対象確認 |
 | **README** | 🟢 `active` | ⚪ `standard` | 全環境 | 手書き | 文書 | — | 可 | 1 | 2025-02-02 | 入口化し、詳細は docs/ へ分ける予定 |
 | **Sheldon** | 🟢 `active` | 🟧 `personal` | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 1 | 2024-08-17 | プラグイン棚卸し |
-| **Sheldon 導入** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | setup から実行 | — | 可 | 1 | 2024-03-11 | バージョン固定・検証 |
+| **Sheldon 導入** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | setup から実行 | — | 可 | 1 | 2026-12-22 | バージョン固定・検証 |
 | **VS Code 設定** | 🟢 `active` | 🟩 `additive` | Windows / WSL / Linux | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 3 | 2026-09-03 | 拡張一覧との整合確認 |
 | **Windows Terminal** | 🟢 `active` | 🟩 `additive` | Windows | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 1 | 2026-01-06 | GUID・旧プロファイル確認 |
 | **Windows リンク** | 🟢 `active` | 🟧 `personal` | Windows | 手書き | 手作業実行 | — | 可 | 1 | 2026-01-14 | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
 | **winget アプリ一覧** | 🟢 `active` | ⚪ `standard` | Windows | 手書き一覧＋ロジック | 手作業実行 | — | 可 | 1 | 2026-12-14 | Windows アプリ取得の優先経路。終了済みアプリと結果集計を確認 |
 | **zsh 個人設定 example** | 🟢 `active` | 🟧 `personal` | WSL / Linux / macOS | テンプレート | 手作業生成 | — | 可 | 1 | 2025-05-27 | 生成手順を自動化するか決定 |
 | **zsh 環境入口** | 🟢 `active` | 🟩 `additive` | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 1 | 2024-03-08 | XDG 方針維持 |
-| **zsh 設定** | 🟢 `active` | 🟧 `personal` | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 5 | 2026-07-21 | 使っていない言語管理ツールの初期化を外す。alias / abbr の標準度を個別確認 |
+| **zsh 設定** | 🟢 `active` | 🟧 `personal` | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 5 | 2026-12-22 | 使っていない言語管理ツールの初期化を外す。alias / abbr の標準度を個別確認 |
 | **エージェント向け指示** | 🟢 `active` | ⚪ `standard` | 全環境 | 手書き | 文書 | — | 可 | 1 | 2026-12-22 | エージェント向け指示の正本。内容を他ファイルへ複製しない |
 | **セットアップ見出し** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | 内部利用 | — | 可 | 1 | 2024-03-11 | 非 TTY 対応は低優先 |
-| **ホワイトリスト** | 🟢 `active` | 🟩 `additive` | 全環境 | 手書き | Git | — | 可 | 1 | 2026-12-07 | 整合性検査追加 |
+| **ホワイトリスト** | 🟢 `active` | 🟩 `additive` | 全環境 | 手書き | Git | — | 可 | 1 | 2026-12-22 | 整合性検査を追加済み |
 | **棚卸し台帳** | 🟢 `active` | ⚪ `standard` | 全環境 | 手書き | 文書 | — | 可 | 1 | 2026-12-22 | 状態・標準度・生成元・最終確認日の正本 |
 | **自作コマンド** | 🟢 `active` | 🟧 `personal` | WSL / Linux | 手書き | 自動リンク | — | 可 | 9 | 2025-02-02 | 各コマンドの現行利用確認 |
 | **Crossnote** | 🔵 `manual` | 🟧 `personal` | Windows / Linux | 手書き | 手作業配置 | — | 可 | 1 | 2024-04-18 | 現行利用確認 |
@@ -61,24 +61,24 @@
 | **YouTube / OBS CSS** | 🔵 `manual` | 🟧 `personal` | Windows / ブラウザ | 手書き | 手作業配置 | — | 可 | 1 | 2026-01-08 | 現行利用確認 |
 | **CapsLock→F13 レジストリ** | 🟡 `optional` | 🟧 `personal` | Windows | 手書き | 手作業適用 | — | 可 | 2 | 2024-03-16 | キーマップ入口。適用・復元手順を台帳化し、実機反映は dry-run とバックアップ必須 |
 | **Microsoft Store アプリ一覧** | 🟡 `optional` | ⚪ `standard` | Windows | 手書き一覧＋ロジック | 手作業実行 | — | 可 | 1 | 2024-08-13 | Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う |
-| **VS Code 拡張導入** | 🟡 `optional` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-03-11 | 拡張一覧再生成後に確認 |
+| **VS Code 拡張導入** | 🟡 `optional` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 拡張一覧再生成後に確認 |
 | **Windows 掃除スクリプト** | 🟡 `optional` | 🟧 `personal` | Windows | 手書き | 手作業実行 | — | 可 | 3 | 2026-12-07 | WhatIf と失敗時終了コード統一 |
-| **systemd user unit example** | 🟡 `optional` | ⚪ `standard` | Linux | テンプレート | 手作業生成 | — | 可 | 1 | 2024-03-15 | 参照切れ修正が必要 |
-| **systemd リンク** | 🟡 `optional` | 🟧 `personal` | Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-03-15 | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
+| **systemd user unit example** | 🟡 `optional` | ⚪ `standard` | Linux | テンプレート | 手作業生成 | — | 可 | 1 | 2024-03-15 | 参照切れは修正済み。systemd 起動方法とセットで確認 |
+| **systemd リンク** | 🟡 `optional` | 🟧 `personal` | Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
 | **xremap** | 🟡 `optional` | 🟧 `personal` | Linux | 手書き | 自動リンク | — | 可 | 1 | 2024-03-15 | systemd 起動方法とセットで確認 |
-| **日本語パッケージ** | 🟡 `optional` | ⚪ `standard` | Ubuntu | 手書き | 手作業実行 | — | 可 | 1 | 2024-03-11 | 現行必要性確認 |
+| **日本語パッケージ** | 🟡 `optional` | ⚪ `standard` | Ubuntu | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 現行必要性確認 |
 | **AutoHotkey JIS 入口** | 🟠 `review` | 🟧 `personal` | Windows | 手書き | 手作業起動 | — | 可 | 1 | 2025-01-27 | 通常入口との使い分け確認 |
 | **VS Code 拡張一覧** | 🟠 `review` | ⚪ `standard` | Windows / WSL / Linux | 生成 | 手動インストーラー | .local/bin/code-export / code-export で再生成 | 原則不可 | 1 | 2024-11-25 | 現行拡張と整合させて再生成するか確認 |
-| **nvm 導入** | 🟠 `review` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-04-02 | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認 |
-| **pyenv 導入** | 🟠 `review` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-04-02 | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認 |
-| **rbenv 導入** | 🟠 `review` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-04-02 | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認 |
-| **コード依存導入** | 🟠 `review` | 🟧 `personal` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-05-13 | 未固定グローバル導入の要否 |
-| **自作スクリプト導入** | 🟠 `review` | 🟧 `personal` | WSL / Linux | 手書き | setup から実行 | — | 可 | 1 | 2024-04-20 | link.sh との責務確認 |
-| **Arch / yay パッケージ** | 🔴 `legacy` | ⚪ `standard` | Arch Linux | 手書き一覧＋ロジック | 手作業実行 | — | 可 | 1 | 2024-03-14 | Arch Linux は現在使っていない。対象ごとに撤去判断 |
+| **nvm 導入** | 🟠 `review` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認 |
+| **pyenv 導入** | 🟠 `review` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認 |
+| **rbenv 導入** | 🟠 `review` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認 |
+| **コード依存導入** | 🟠 `review` | 🟧 `personal` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | 未固定グローバル導入の要否 |
+| **自作スクリプト導入** | 🟠 `review` | 🟧 `personal` | WSL / Linux | 手書き | setup から実行 | — | 可 | 1 | 2026-12-22 | link.sh との責務確認 |
+| **Arch / yay パッケージ** | 🔴 `legacy` | ⚪ `standard` | Arch Linux | 手書き一覧＋ロジック | 手作業実行 | — | 可 | 1 | 2026-12-22 | Arch Linux は現在使っていない。対象ごとに撤去判断 |
 | **Azure Data Studio** | 🔴 `legacy` | ⚪ `standard` | Windows | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 1 | 2024-03-07 | サポート終了。撤去候補 |
-| **Jekyll 導入** | 🔴 `legacy` | 🟧 `personal` | Ubuntu | 手書き | 手作業実行 | — | 可 | 1 | 2024-03-11 | PPA 前提。現行利用確認 |
-| **Volta 導入** | 🔴 `legacy` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2024-04-05 | unmaintained。移行候補 |
-| **直接ダウンロード** | 🔴 `legacy` | 🟧 `personal` | Windows | 手書き一覧＋ロジック | 手作業実行 | — | 可 | 1 | 2025-01-27 | 例外扱い。HTTP 取得は廃止し、winget / Store へ集約して対象ごとに撤去判断 |
+| **Jekyll 導入** | 🔴 `legacy` | 🟧 `personal` | Ubuntu | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | PPA 前提。現行利用確認 |
+| **Volta 導入** | 🔴 `legacy` | ⚪ `standard` | WSL / Linux | 手書き | 手作業実行 | — | 可 | 1 | 2026-12-22 | unmaintained。移行候補 |
+| **直接ダウンロード** | 🔴 `legacy` | 🟧 `personal` | Windows | 手書き一覧＋ロジック | 手作業実行 | — | 可 | 1 | 2026-12-22 | 例外扱い。HTTP 取得は廃止済み。HTTPS 直接取得を winget / Store へ集約して対象ごとに撤去判断 |
 | **Brewfile** | 🟣 `future` | ⚪ `standard` | macOS | 生成 | 手作業実行 | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認 | 1 | 2024-03-15 | macOS は現在未対応。将来追加時の材料として残す |
 
 ## 個別確認が残る論点
@@ -126,14 +126,14 @@
 | `.config/WSL/.wslconfig` | WSL 設定 | 🔵 `manual` | ⚪ `standard` | 手作業コピー | 2025-05-01 |  |
 | `.config/xremap/config.yml` | xremap | 🟡 `optional` | 🟧 `personal` | 自動リンク | 2024-03-15 |  |
 | `.config/zsh/.zshrc` | zsh 設定 | 🟢 `active` | 🟧 `personal` | 自動リンク | 2024-03-08 |  |
-| `.config/zsh/alias.zsh` | zsh 設定 | 🟢 `active` | 🟧 `personal` | 自動リンク | 2026-07-21 |  |
+| `.config/zsh/alias.zsh` | zsh 設定 | 🟢 `active` | 🟧 `personal` | 自動リンク | 2026-12-22 |  |
 | `.config/zsh/env.zsh` | zsh 設定 | 🟢 `active` | 🟧 `personal` | 自動リンク | 2025-04-15 |  |
 | `.config/zsh/local.zsh.example` | zsh 個人設定 example | 🟢 `active` | 🟧 `personal` | 手作業生成 | 2025-05-27 |  |
 | `.config/zsh/option.sync.zsh` | zsh 設定 | 🟢 `active` | 🟧 `personal` | 自動リンク | 2024-08-17 |  |
 | `.config/zsh/theme.sync.zsh` | zsh 設定 | 🟢 `active` | 🟧 `personal` | 自動リンク | 2024-08-17 |  |
 | `.gitattributes` | Git 属性 | 🟢 `active` | ⚪ `standard` | Git | 2024-07-26 |  |
-| `.github/workflows/ci.yml` | GitHub Actions CI | 🟢 `active` | ⚪ `standard` | 自動実行 | 2025-02-02 |  |
-| `.gitignore` | ホワイトリスト | 🟢 `active` | 🟩 `additive` | Git | 2026-12-07 |  |
+| `.github/workflows/ci.yml` | GitHub Actions CI | 🟢 `active` | ⚪ `standard` | 自動実行 | 2026-12-22 |  |
+| `.gitignore` | ホワイトリスト | 🟢 `active` | 🟩 `additive` | Git | 2026-12-22 |  |
 | `.local/bin/acd` | 自作コマンド | 🟢 `active` | 🟧 `personal` | 自動リンク | 2025-02-02 |  |
 | `.local/bin/cj` | 自作コマンド | 🟢 `active` | 🟧 `personal` | 自動リンク | 2024-03-08 |  |
 | `.local/bin/code-export` | 自作コマンド | 🟢 `active` | 🟧 `personal` | 自動リンク | 2024-03-10 |  |
@@ -151,24 +151,24 @@
 | `scripts/pwsh/clean-shader-cache.ps1` | Windows 掃除スクリプト | 🟡 `optional` | 🟧 `personal` | 手作業実行 | 2026-12-07 |  |
 | `scripts/pwsh/clean-temp.ps1` | Windows 掃除スクリプト | 🟡 `optional` | 🟧 `personal` | 手作業実行 | 2026-12-07 |  |
 | `setup/linux/header.sh` | セットアップ見出し | 🟢 `active` | 🟧 `personal` | 内部利用 | 2024-03-11 |  |
-| `setup/linux/install-code-dependency.sh` | コード依存導入 | 🟠 `review` | 🟧 `personal` | 手作業実行 | 2024-05-13 |  |
-| `setup/linux/install-jekyll.sh` | Jekyll 導入 | 🔴 `legacy` | 🟧 `personal` | 手作業実行 | 2024-03-11 |  |
-| `setup/linux/install-language-pack-ja.sh` | 日本語パッケージ | 🟡 `optional` | ⚪ `standard` | 手作業実行 | 2024-03-11 |  |
-| `setup/linux/install-nvm.sh` | nvm 導入 | 🟠 `review` | ⚪ `standard` | 手作業実行 | 2024-04-02 |  |
-| `setup/linux/install-packages-from-yay.sh` | Arch / yay パッケージ | 🔴 `legacy` | ⚪ `standard` | 手作業実行 | 2024-03-14 |  |
-| `setup/linux/install-packages.sh` | Linux 基本パッケージ | 🟢 `active` | ⚪ `standard` | setup から実行 | 2026-09-03 |  |
-| `setup/linux/install-pyenv.sh` | pyenv 導入 | 🟠 `review` | ⚪ `standard` | 手作業実行 | 2024-04-02 |  |
-| `setup/linux/install-rbenv.sh` | rbenv 導入 | 🟠 `review` | ⚪ `standard` | 手作業実行 | 2024-04-02 |  |
-| `setup/linux/install-scripts.sh` | 自作スクリプト導入 | 🟠 `review` | 🟧 `personal` | setup から実行 | 2024-04-20 |  |
-| `setup/linux/install-sheldon.sh` | Sheldon 導入 | 🟢 `active` | 🟧 `personal` | setup から実行 | 2024-03-11 |  |
-| `setup/linux/install-volta.sh` | Volta 導入 | 🔴 `legacy` | ⚪ `standard` | 手作業実行 | 2024-04-05 |  |
-| `setup/linux/install-vscode-extensions.sh` | VS Code 拡張導入 | 🟡 `optional` | ⚪ `standard` | 手作業実行 | 2024-03-11 |  |
-| `setup/linux/link-systemd.sh` | systemd リンク | 🟡 `optional` | 🟧 `personal` | 手作業実行 | 2024-03-15 |  |
-| `setup/linux/link.sh` | Linux リンク | 🟢 `active` | 🟧 `personal` | setup から実行 | 2024-03-15 |  |
-| `setup/linux/setup.sh` | Linux セットアップ入口 | 🟢 `active` | 🟧 `personal` | 手作業実行 | 2025-05-27 |  |
+| `setup/linux/install-code-dependency.sh` | コード依存導入 | 🟠 `review` | 🟧 `personal` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-jekyll.sh` | Jekyll 導入 | 🔴 `legacy` | 🟧 `personal` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-language-pack-ja.sh` | 日本語パッケージ | 🟡 `optional` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-nvm.sh` | nvm 導入 | 🟠 `review` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-packages-from-yay.sh` | Arch / yay パッケージ | 🔴 `legacy` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-packages.sh` | Linux 基本パッケージ | 🟢 `active` | ⚪ `standard` | setup から実行 | 2026-12-22 |  |
+| `setup/linux/install-pyenv.sh` | pyenv 導入 | 🟠 `review` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-rbenv.sh` | rbenv 導入 | 🟠 `review` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-scripts.sh` | 自作スクリプト導入 | 🟠 `review` | 🟧 `personal` | setup から実行 | 2026-12-22 |  |
+| `setup/linux/install-sheldon.sh` | Sheldon 導入 | 🟢 `active` | 🟧 `personal` | setup から実行 | 2026-12-22 |  |
+| `setup/linux/install-volta.sh` | Volta 導入 | 🔴 `legacy` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/install-vscode-extensions.sh` | VS Code 拡張導入 | 🟡 `optional` | ⚪ `standard` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/link-systemd.sh` | systemd リンク | 🟡 `optional` | 🟧 `personal` | 手作業実行 | 2026-12-22 |  |
+| `setup/linux/link.sh` | Linux リンク | 🟢 `active` | 🟧 `personal` | setup から実行 | 2026-12-22 |  |
+| `setup/linux/setup.sh` | Linux セットアップ入口 | 🟢 `active` | 🟧 `personal` | 手作業実行 | 2026-12-22 |  |
 | `setup/windows/capslock-to-f13-revert.reg` | CapsLock→F13 レジストリ | 🟡 `optional` | 🟧 `personal` | 手作業適用 | 2024-03-16 |  |
 | `setup/windows/capslock-to-f13.reg` | CapsLock→F13 レジストリ | 🟡 `optional` | 🟧 `personal` | 手作業適用 | 2024-03-16 |  |
-| `setup/windows/get-apps.ps1` | 直接ダウンロード | 🔴 `legacy` | 🟧 `personal` | 手作業実行 | 2025-01-27 |  |
+| `setup/windows/get-apps.ps1` | 直接ダウンロード | 🔴 `legacy` | 🟧 `personal` | 手作業実行 | 2026-12-22 |  |
 | `setup/windows/install-apps-from-msstore.ps1` | Microsoft Store アプリ一覧 | 🟡 `optional` | ⚪ `standard` | 手作業実行 | 2024-08-13 |  |
 | `setup/windows/install-apps-from-winget.ps1` | winget アプリ一覧 | 🟢 `active` | ⚪ `standard` | 手作業実行 | 2026-12-14 |  |
 | `setup/windows/link.ps1` | Windows リンク | 🟢 `active` | 🟧 `personal` | 手作業実行 | 2026-01-14 |  |
