@@ -400,9 +400,9 @@ case ${OSTYPE} in
         # Homebrew
         BREWFILE_PATH="$HOME/dotfiles/.config/brewfile/Brewfile"
 
-        alias bbd="brew bundle dump --force --file \"$BREWFILE_PATH\""       # Brewfile ファイルの生成
-        alias bbl="brew bundle list --all --force --file \"$BREWFILE_PATH\"" # Brewfile ファイルから一括インストール
-        alias bbc="cat \"$BREWFILE_PATH\""                                   # Brewfile ファイルの表示
+        alias bbd='brew bundle dump --force --file "$BREWFILE_PATH"'       # Brewfile ファイルの生成
+        alias bbl='brew bundle list --all --force --file "$BREWFILE_PATH"' # Brewfile ファイルから一括インストール
+        alias bbc='cat "$BREWFILE_PATH"'                                   # Brewfile ファイルの表示
 
         # date & copy
         alias dt='date +'%F %T' | tee >(pbcopy)'         # 現在日時を yyyy-MM-dd hh:mm:ss 形式で表示 & クリップボードへ格納
