@@ -1,7 +1,11 @@
 #!/bin/bash
 
-set -x
 set -euo pipefail
+
+# コマンドのトレースは、秘密情報を含む値まで表示する可能性があるため明示時のみ有効化する。
+if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
+    set -x
+fi
 bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 
 # VS Code の拡張機能をインストールするスクリプト
