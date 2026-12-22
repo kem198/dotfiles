@@ -1,7 +1,11 @@
 #!/bin/bash
 
-set -x
 set -euo pipefail
+
+# コマンドのトレースは、秘密情報を含む値まで表示する可能性があるため明示時のみ有効化する。
+if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
+    set -x
+fi
 
 ###################################
 # 関数定義
@@ -54,9 +58,6 @@ function show_environment {
     : Show current shell
     echo "$SHELL"
 
-    : Show environment variables
-    env
-
     : Print working directory
     pwd
 }
@@ -106,9 +107,6 @@ function main {
     # 完了メッセージを出力
     set +x
     bash "${HOME}/dotfiles/setup/linux/header.sh" "Setup completed"
-    echo
-    echo "Git config:"
-    git config -l
     echo
     echo "Please enter your [user.email] and [user.name] for Git."
     echo "  $ vim ~/.config/git/local"
