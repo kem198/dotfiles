@@ -23,6 +23,7 @@ jobs:
 
       - name: Check shell syntax
         run: |
+          sudo apt-get update && sudo apt-get install -y zsh
           bash -n setup/linux/*.sh .local/bin/*
           zsh -n .zshenv .config/zsh/*.zsh
           shellcheck --severity=error setup/linux/*.sh .local/bin/*
