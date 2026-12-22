@@ -35,31 +35,31 @@
 - `personal`: 個人の習慣に寄せたもの。環境が変わると効率が落ちる。
 - `lock-in`: その設定・機器・道具がないと作業が止まるもの。
 
-状態別ファイル数: active 43、manual 8、optional 11、legacy 5、review 7、future 1。
-標準度別ファイル数: standard 19、additive 10、personal 46、lock-in 0。
+状態別ファイル数: active 45、manual 8、optional 11、legacy 5、review 7、future 1。
+標準度別ファイル数: standard 21、additive 10、personal 46、lock-in 0。
 
 ## 対象別台帳
 
 | 対象 | 状態 | 標準度 | OS | 種別 | 配置方法 | 生成元・再生成 | 手編集 | ファイル数 | 最終 Git 更新 | 確認事項 |
 |---|---|---|---|---|---|---|---|---:|---|---|
-| VS Code 設定 | active | additive | Windows / WSL / Linux | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 3 | 2026-09-03 | 拡張一覧との整合確認 |
-| VS Code 拡張一覧 | review | standard | Windows / WSL / Linux | 生成 | 手動インストーラー | .local/bin/code-export / code-export で再生成 | 原則不可 | 1 | 2024-11-25 | 現行拡張と整合させて再生成するか確認 |
-| Windows Terminal | active | additive | Windows | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 1 | 2026-01-06 | GUID・旧プロファイル確認 |
-| VIA キーマップ | manual | personal | Windows / macOS / Linux | エクスポート | 手作業インポート | VIA / VIA から再エクスポート | 原則不可 | 2 | 2026-11-20 | 現行キーボードか確認 |
-| WSL 設定 | manual | standard | Windows | 手書き | 手作業コピー | — | 可 | 1 | 2025-05-01 | mirrored networking の理由を記録 |
-| WinMerge | manual | additive | Windows | 手書き | 手作業配置 | — | 可 | 1 | 2024-04-13 | 現行利用確認 |
-| PowerShell profile | active | additive | Windows | 手書き | 自動リンク | — | 可 | 1 | 2024-07-26 | Windows PowerShell / PowerShell 7 の対象確認 |
 | AutoHotkey JIS 入口 | review | personal | Windows | 手書き | 手作業起動 | — | 可 | 1 | 2025-01-27 | 通常入口との使い分け確認 |
 | AutoHotkey | active | personal | Windows | 手書き | 入口を自動リンク | — | 可 | 7 | 2026-10-12 | コマンド意味は Mac 等の Emacs 再現で additive、入口は personal |
 | Azure Data Studio | legacy | standard | Windows | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 1 | 2024-03-07 | サポート終了。撤去候補 |
 | Brewfile | future | standard | macOS | 生成 | 手作業実行 | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認 | 1 | 2024-03-15 | macOS は現在未対応。将来追加時の材料として残す |
+| VS Code 拡張一覧 | review | standard | Windows / WSL / Linux | 生成 | 手動インストーラー | .local/bin/code-export / code-export で再生成 | 原則不可 | 1 | 2024-11-25 | 現行拡張と整合させて再生成するか確認 |
+| VS Code 設定 | active | additive | Windows / WSL / Linux | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 3 | 2026-09-03 | 拡張一覧との整合確認 |
 | Crossnote | manual | personal | Windows / Linux | 手書き | 手作業配置 | — | 可 | 1 | 2024-04-18 | 現行利用確認 |
 | Git 設定 | active | additive | Windows / WSL / Linux | 手書き | 自動リンク | — | 可 | 2 | 2026-07-21 | credential helper の OS 差確認 |
 | Git 個人設定 example | active | standard | Windows / WSL / Linux | テンプレート | 生成して自動リンク | — | 可 | 1 | 2024-03-07 | 実ファイルの置き場統一 |
+| Windows Terminal | active | additive | Windows | 手書き＋アプリ書換 | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 1 | 2026-01-06 | GUID・旧プロファイル確認 |
 | Sheldon | active | personal | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 1 | 2024-08-17 | プラグイン棚卸し |
 | systemd user unit example | optional | standard | Linux | テンプレート | 手作業生成 | — | 可 | 1 | 2024-03-15 | 参照切れ修正が必要 |
+| VIA キーマップ | manual | personal | Windows / macOS / Linux | エクスポート | 手作業インポート | VIA / VIA から再エクスポート | 原則不可 | 2 | 2026-11-20 | 現行キーボードか確認 |
 | Stylus | manual | personal | ブラウザ | 手書き | 手作業インポート | — | 可 | 2 | 2026-01-08 | 対象サイトの現行確認 |
 | YouTube / OBS CSS | manual | personal | Windows / ブラウザ | 手書き | 手作業配置 | — | 可 | 1 | 2026-01-08 | 現行利用確認 |
+| PowerShell profile | active | additive | Windows | 手書き | 自動リンク | — | 可 | 1 | 2024-07-26 | Windows PowerShell / PowerShell 7 の対象確認 |
+| WinMerge | manual | additive | Windows | 手書き | 手作業配置 | — | 可 | 1 | 2024-04-13 | 現行利用確認 |
+| WSL 設定 | manual | standard | Windows | 手書き | 手作業コピー | — | 可 | 1 | 2025-05-01 | mirrored networking の理由を記録 |
 | xremap | optional | personal | Linux | 手書き | 自動リンク | — | 可 | 1 | 2024-03-15 | systemd 起動方法とセットで確認 |
 | zsh 設定 | active | personal | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 5 | 2026-07-21 | 使っていない言語管理ツールの初期化を外す。alias / abbr の標準度を個別確認 |
 | zsh 個人設定 example | active | personal | WSL / Linux / macOS | テンプレート | 手作業生成 | — | 可 | 1 | 2025-05-27 | 生成手順を自動化するか決定 |
@@ -68,6 +68,8 @@
 | ホワイトリスト | active | additive | 全環境 | 手書き | Git | — | 可 | 1 | 2026-12-07 | 整合性検査追加 |
 | 自作コマンド | active | personal | WSL / Linux | 手書き | 自動リンク | — | 可 | 9 | 2025-02-02 | 各コマンドの現行利用確認 |
 | zsh 環境入口 | active | additive | WSL / Linux / macOS | 手書き | 自動リンク | — | 可 | 1 | 2024-03-08 | XDG 方針維持 |
+| エージェント向け指示 | active | standard | 全環境 | 手書き | 文書 | — | 可 | 1 | 2026-12-22 | エージェント向け指示の正本。内容を他ファイルへ複製しない |
+| 棚卸し台帳 | active | standard | 全環境 | 手書き | 文書 | — | 可 | 1 | 2026-12-22 | 状態・標準度・生成元・最終確認日の正本 |
 | README | active | standard | 全環境 | 手書き | 文書 | — | 可 | 1 | 2025-02-02 | 入口化し、詳細は docs/ へ分ける予定 |
 | Windows 掃除スクリプト | optional | personal | Windows | 手書き | 手作業実行 | — | 可 | 3 | 2026-12-07 | WhatIf と失敗時終了コード統一 |
 | セットアップ見出し | active | personal | WSL / Linux | 手書き | 内部利用 | — | 可 | 1 | 2024-03-11 | 非 TTY 対応は低優先 |
@@ -104,16 +106,6 @@
 
 | ファイル | 対象 | 状態 | 標準度 | 配置方法 | 生成元・再生成 | 手編集 | 最終 Git 更新 | 最終確認日 | 備考 |
 |---|---|---|---|---|---|---|---|---|---|
-| `.config/Code/User/keybindings.json` | VS Code 設定 | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2024-12-30 |  | 拡張一覧との整合確認 |
-| `.config/Code/User/settings.json` | VS Code 設定 | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2026-09-03 |  | 拡張一覧との整合確認 |
-| `.config/Code/User/snippets/markdown.json` | VS Code 設定 | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2024-04-17 |  | 拡張一覧との整合確認 |
-| `.config/Code/extensions` | VS Code 拡張一覧 | review | standard | 手動インストーラー | .local/bin/code-export / code-export で再生成 | 原則不可 | 2024-11-25 |  | 現行拡張と整合させて再生成するか確認 |
-| `.config/Microsoft.WindowsTerminal/LocalState/settings.json` | Windows Terminal | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2026-01-06 |  | GUID・旧プロファイル確認 |
-| `.config/VIA/Keymap-K7 Max RGB-20-19-45.json` | VIA キーマップ | manual | personal | 手作業インポート | VIA / VIA から再エクスポート | 原則不可 | 2026-11-20 |  | 現行キーボードか確認 |
-| `.config/VIA/nuphy_air60_v2.layout.json` | VIA キーマップ | manual | personal | 手作業インポート | VIA / VIA から再エクスポート | 原則不可 | 2024-08-05 |  | 現行キーボードか確認 |
-| `.config/WSL/.wslconfig` | WSL 設定 | manual | standard | 手作業コピー | — | 可 | 2025-05-01 |  | mirrored networking の理由を記録 |
-| `.config/WinMerge/wmignore.flt` | WinMerge | manual | additive | 手作業配置 | — | 可 | 2024-04-13 |  | 現行利用確認 |
-| `.config/WindowsPowerShell/Microsoft.PowerShell_profile.ps1` | PowerShell profile | active | additive | 自動リンク | — | 可 | 2024-07-26 |  | Windows PowerShell / PowerShell 7 の対象確認 |
 | `.config/autohotkey/kems-ahk-jis.ahk` | AutoHotkey JIS 入口 | review | personal | 手作業起動 | — | 可 | 2025-01-27 |  | 通常入口との使い分け確認 |
 | `.config/autohotkey/kems-ahk.ahk` | AutoHotkey | active | personal | 入口を自動リンク | — | 可 | 2025-01-07 |  | コマンド意味は Mac 等の Emacs 再現で additive、入口は personal |
 | `.config/autohotkey/libs/IMEv2.ahk` | AutoHotkey | active | personal | 入口を自動リンク | — | 可 | 2024-04-18 |  | コマンド意味は Mac 等の Emacs 再現で additive、入口は personal |
@@ -124,15 +116,25 @@
 | `.config/autohotkey/modules/jis.ahk` | AutoHotkey | active | personal | 入口を自動リンク | — | 可 | 2026-08-17 |  | コマンド意味は Mac 等の Emacs 再現で additive、入口は personal |
 | `.config/azuredatastudio/User/settings.json` | Azure Data Studio | legacy | standard | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2024-03-07 |  | サポート終了。撤去候補 |
 | `.config/brewfile/Brewfile` | Brewfile | future | standard | 手作業実行 | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認 | 2024-03-15 |  | macOS は現在未対応。将来追加時の材料として残す |
+| `.config/Code/extensions` | VS Code 拡張一覧 | review | standard | 手動インストーラー | .local/bin/code-export / code-export で再生成 | 原則不可 | 2024-11-25 |  | 現行拡張と整合させて再生成するか確認 |
+| `.config/Code/User/keybindings.json` | VS Code 設定 | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2024-12-30 |  | 拡張一覧との整合確認 |
+| `.config/Code/User/settings.json` | VS Code 設定 | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2026-09-03 |  | 拡張一覧との整合確認 |
+| `.config/Code/User/snippets/markdown.json` | VS Code 設定 | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2024-04-17 |  | 拡張一覧との整合確認 |
 | `.config/crossnote/style.less` | Crossnote | manual | personal | 手作業配置 | — | 可 | 2024-04-18 |  | 現行利用確認 |
 | `.config/git/config` | Git 設定 | active | additive | 自動リンク | — | 可 | 2024-07-26 |  | credential helper の OS 差確認 |
 | `.config/git/ignore` | Git 設定 | active | additive | 自動リンク | — | 可 | 2026-07-21 |  | credential helper の OS 差確認 |
 | `.config/git/local.example` | Git 個人設定 example | active | standard | 生成して自動リンク | — | 可 | 2024-03-07 |  | 実ファイルの置き場統一 |
+| `.config/Microsoft.WindowsTerminal/LocalState/settings.json` | Windows Terminal | active | additive | 自動リンク | 手書き＋アプリ書換 / アプリ設定画面または手編集 | 可 | 2026-01-06 |  | GUID・旧プロファイル確認 |
 | `.config/sheldon/plugins.toml` | Sheldon | active | personal | 自動リンク | — | 可 | 2024-08-17 |  | プラグイン棚卸し |
 | `.config/systemd/user/xremap.service.example` | systemd user unit example | optional | standard | 手作業生成 | — | 可 | 2024-03-15 |  | 参照切れ修正が必要 |
+| `.config/VIA/Keymap-K7 Max RGB-20-19-45.json` | VIA キーマップ | manual | personal | 手作業インポート | VIA / VIA から再エクスポート | 原則不可 | 2026-11-20 |  | 現行キーボードか確認 |
+| `.config/VIA/nuphy_air60_v2.layout.json` | VIA キーマップ | manual | personal | 手作業インポート | VIA / VIA から再エクスポート | 原則不可 | 2024-08-05 |  | 現行キーボードか確認 |
 | `.config/web/stylus/discord.com.css` | Stylus | manual | personal | 手作業インポート | — | 可 | 2026-01-08 |  | 対象サイトの現行確認 |
 | `.config/web/stylus/universal.css` | Stylus | manual | personal | 手作業インポート | — | 可 | 2026-01-08 |  | 対象サイトの現行確認 |
 | `.config/web/youtube/live/css4obs.txt` | YouTube / OBS CSS | manual | personal | 手作業配置 | — | 可 | 2026-01-08 |  | 現行利用確認 |
+| `.config/WindowsPowerShell/Microsoft.PowerShell_profile.ps1` | PowerShell profile | active | additive | 自動リンク | — | 可 | 2024-07-26 |  | Windows PowerShell / PowerShell 7 の対象確認 |
+| `.config/WinMerge/wmignore.flt` | WinMerge | manual | additive | 手作業配置 | — | 可 | 2024-04-13 |  | 現行利用確認 |
+| `.config/WSL/.wslconfig` | WSL 設定 | manual | standard | 手作業コピー | — | 可 | 2025-05-01 |  | mirrored networking の理由を記録 |
 | `.config/xremap/config.yml` | xremap | optional | personal | 自動リンク | — | 可 | 2024-03-15 |  | systemd 起動方法とセットで確認 |
 | `.config/zsh/.zshrc` | zsh 設定 | active | personal | 自動リンク | — | 可 | 2024-03-08 |  | 使っていない言語管理ツールの初期化を外す。alias / abbr の標準度を個別確認 |
 | `.config/zsh/alias.zsh` | zsh 設定 | active | personal | 自動リンク | — | 可 | 2026-07-21 |  | 使っていない言語管理ツールの初期化を外す。alias / abbr の標準度を個別確認 |
@@ -153,6 +155,8 @@
 | `.local/bin/hr` | 自作コマンド | active | personal | 自動リンク | — | 可 | 2024-03-11 |  | 各コマンドの現行利用確認 |
 | `.local/bin/moda` | 自作コマンド | active | personal | 自動リンク | — | 可 | 2024-03-08 |  | 各コマンドの現行利用確認 |
 | `.zshenv` | zsh 環境入口 | active | additive | 自動リンク | — | 可 | 2024-03-08 |  | XDG 方針維持 |
+| `AGENTS.md` | エージェント向け指示 | active | standard | 文書 | — | 可 | 2026-12-22 |  | エージェント向け指示の正本。内容を他ファイルへ複製しない |
+| `docs/inventory.md` | 棚卸し台帳 | active | standard | 文書 | — | 可 | 2026-12-22 |  | 状態・標準度・生成元・最終確認日の正本 |
 | `README.md` | README | active | standard | 文書 | — | 可 | 2025-02-02 |  | 入口化し、詳細は docs/ へ分ける予定 |
 | `scripts/pwsh/clean-browser-cache.ps1` | Windows 掃除スクリプト | optional | personal | 手作業実行 | — | 可 | 2026-12-07 |  | WhatIf と失敗時終了コード統一 |
 | `scripts/pwsh/clean-shader-cache.ps1` | Windows 掃除スクリプト | optional | personal | 手作業実行 | — | 可 | 2026-12-07 |  | WhatIf と失敗時終了コード統一 |
