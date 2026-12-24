@@ -48,7 +48,7 @@ dotfiles の `.gitignore` はホワイトリスト式なので、追加ファイ
 
 - cloud-init: ホスト名、ユーザー、SSH 公開鍵、タイムゾーン、SSH パスワード認証の無効化、最低限の初期化
 - Python: cloud-init テンプレート生成、値の検証、未置換プレースホルダーの検出、状態確認
-- shell script: apt、systemd、Tailscale、fnm、uv などの導入手順
+- shell script: apt、systemd、Tailscale などのシステム共通部分は管理者ユーザーで実行し、fnm、uv などのユーザー個別部分は対象ユーザーで実行する。`setup.sh` は実行ユーザーを確認し、必要な切り替えを明示する
 - 手作業: Tailscale 認証、GitHub 用 SSH 鍵の登録など、秘密情報が要る認証
 
 cloud-init は初回起動時の初期化であり、継続的な設定管理ではない。後からテンプレートを変えても、既存の Pi には自動で反映されない。再現性の本体は冪等な `setup.sh` 側に置く。
@@ -237,5 +237,5 @@ Pi 上で直接 `git push` する場合は GitHub コネクタの承認カード
 ## 未決定事項
 
 - ホスト名とユーザー名
-- Pi 4 / 4 GB の OOM 対策。第一候補は SSD へ書き込まない zram とし、swap なし、USB SSD 上の swapfile と比べて決める。容量、`swappiness`、メモリ圧迫時の性能、SSD 劣化との釣り合いを確認する
-- 現行アプリと相乗りさせるかどうか。相乗りさせる場合は、UART 有効化、実行ユーザー、起動方法、既存ログの扱いを実装仕様へ追加する
+- Pi 4 / 4 GB の OOM 対策。第一候補は SSD 上の swapfile を作らず、インメモリ swap である zram のみ使う形とし、swap を使わない形、USB SSD 上の swapfile と比べて決める。容量、`swappiness`、メモリ圧迫時の性能、SSD 劣化との釣り合いを確認する
+- 現行アプリと相乗りさせるかどうか。相乗りさせる場合は、UART 有効化、シリアルコンソールサービスの停止・無効化、実行ユーザー、起動方法、既存ログの扱いを実装仕様へ追加する
