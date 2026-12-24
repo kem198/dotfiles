@@ -57,6 +57,7 @@
 
 # docs/
 !docs/inventory.md
+!docs/raspberry-pi.md
 
 # .local/
 !.local/bin/acd
