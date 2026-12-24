@@ -295,7 +295,13 @@ Pi へ GitHub 書き込み権限を置く時点で、承認の防壁は一部外
 
 ### modane-co2-watcher との相乗り
 
-現行アプリは Raspberry Pi OS 64-bit、LXTerminal、UART 接続の MH-Z19、Python 仮想環境、`/logs/co2_conces.csv` への記録を前提にしている。Ubuntu Server へ移す場合は、少なくとも次を確認する。
+現行アプリは Raspberry Pi OS 64-bit、UART 接続の MH-Z19、Python 仮想環境、`/logs/co2_conces.csv` への記録を前提にしている。詳細な現行セットアップは private な `kem198/notes` にあるため、ここには複製しない。参照する時は、Front Matter の `lastmod` と Git コミット日時を合わせて確認し、古い内容と新しい内容を分ける。
+
+- 古いセットアップメモは 2022 年作成で、`lastmod` は 2024-03-09、ファイルの最終コミットは 2024-12-30 である。GUI、LXTerminal、自動実行などの旧構成が含まれる。
+- 新しいセットアップメモは 2026-08-21 作成で、`lastmod` は 2026-09-14、ファイルの最終コミットも 2026-09-14 である。Raspberry Pi OS 64-bit、SD カード、Wi-Fi、Raspberry Pi Connect などが記録されている。
+- 2026-09-14 の関連ノートには、コンソール自動ログイン、スクリーンキーボード無効化、コンソールフォント、kmscon と HackGen Console による日本語表示、`modane-co2-watcher` の初回実行手順がある。いずれも最終コミットは 2026-09-14 である。
+
+Ubuntu Server へ移す場合は、少なくとも次を確認する。
 
 - 表示を残すか、ヘッドレスの記録サービスへ分けるか。通常表示は CO2 表示とし、メンテナンスが必要な時だけ解除して作業する運用も候補である。その場合は、解除と復帰の手順、作業中の記録継続、再起動後に CO2 表示へ戻ることを確認する
 - Ubuntu Server での UART 有効化、シリアルデバイス名、実行ユーザーの権限
