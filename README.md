@@ -3,7 +3,6 @@
 
 ```shell
 git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
-less ~/dotfiles/setup/linux/setup.sh
 bash ~/dotfiles/setup/linux/setup.sh
 ```
 
@@ -42,9 +41,6 @@ sudo apt-get install -y git
 # dotfiles を取得する
 git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
 
-# セットアップ用スクリプトを確認する
-less ~/dotfiles/setup/linux/setup.sh
-
 # セットアップ用スクリプトを実行する
 bash ~/dotfiles/setup/linux/setup.sh
 ```
@@ -66,9 +62,6 @@ sudo pacman -S --noconfirm git
 
 # dotfiles を取得する
 git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
-
-# セットアップ用スクリプトを確認する
-less ~/dotfiles/setup/linux/setup.sh
 
 # セットアップ用スクリプトを実行する
 bash ~/dotfiles/setup/linux/setup.sh
