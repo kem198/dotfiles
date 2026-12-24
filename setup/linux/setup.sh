@@ -30,14 +30,11 @@ function init {
         exit
     fi
 
-    # dotfiles を clone
-    : Clone dotfiles
+    # dotfiles がなければ clone する。既存の checkout は自動更新せず、その版のまま使う。
+    : Clone dotfiles if missing
     local DOTFILES_HOME=${HOME}/dotfiles
     if [ ! -d "${DOTFILES_HOME}" ]; then
         git clone https://github.com/kem198/dotfiles.git "${DOTFILES_HOME}" --recursive
-    else
-        git -C "${DOTFILES_HOME}" pull origin main
-        git -C "${DOTFILES_HOME}" submodule update --init --recursive
     fi
 }
 

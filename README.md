@@ -2,7 +2,8 @@
 # dotfiles
 
 ```shell
-curl -fsSL https://raw.githubusercontent.com/kem198/dotfiles/main/setup/linux/setup.sh | bash
+git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
+bash ~/dotfiles/setup/linux/setup.sh
 ```
 
 <!-- omit in toc -->
@@ -26,40 +27,44 @@ curl -fsSL https://raw.githubusercontent.com/kem198/dotfiles/main/setup/linux/se
 
 ```shell
 # 必須パッケージの存在を確認する
-type "sudo" ; type "curl" ; type "git"
+type "sudo" ; type "git"
 
 # 存在しなければインストールする
 # sudo
 apt-get update && apt-get upgrade -y
 apt-get install -y sudo
 
-# curl git
+# git
 sudo apt-get update && sudo apt-get upgrade -y
-sudo apt-get install -y curl
 sudo apt-get install -y git
 
+# dotfiles を取得する
+git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
+
 # セットアップ用スクリプトを実行する
-curl -fsSL https://raw.githubusercontent.com/kem198/dotfiles/main/setup/linux/setup.sh | bash
+bash ~/dotfiles/setup/linux/setup.sh
 ```
 
 ### Arch Linux
 
 ```shell
 # 必須パッケージの存在を確認する
-type "sudo" ; type "curl" ; type "git"
+type "sudo" ; type "git"
 
 # 存在しなければインストールする
 # sudo
 pacman -Syu --noconfirm
 pacman -S --noconfirm sudo
 
-# curl git
+# git
 sudo pacman -Syu --noconfirm
-sudo pacman -S --noconfirm curl
 sudo pacman -S --noconfirm git
 
+# dotfiles を取得する
+git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
+
 # セットアップ用スクリプトを実行する
-curl -fsSL https://raw.githubusercontent.com/kem198/dotfiles/main/setup/linux/setup.sh | bash
+bash ~/dotfiles/setup/linux/setup.sh
 ```
 
 ### Windows and WSL
