@@ -107,7 +107,7 @@ dotfiles に入れてはいけないもの:
 ~/.config/kems-pi/local.env
 ```
 
-ここにホスト名、ユーザー名、SSH 公開鍵などを置き、`render-cloud-init.py` がテンプレートへ差し込む。生成スクリプトは Python 標準ライブラリだけで書き、Windows、WSL、Pi のどこでも動く形にする。未置換のプレースホルダーが残っていたら失敗させる。
+ここにホスト名、ユーザー名、SSH 公開鍵などを置き、`render-cloud-init.py` がテンプレートへ差し込む。生成スクリプトは Python 標準ライブラリだけで書き、Windows、WSL、Pi のどこでも動く形にする。入力と出力の文字コードは UTF-8、改行コードは LF に固定し、Windows で生成しても CRLF や既定の文字コードへ寄らないようにする。未置換のプレースホルダーが残っていたら失敗させる。
 
 SSH 公開鍵は秘密情報ではないが、端末構成を公開しないため、テンプレートではプレースホルダーにする。
 
@@ -291,12 +291,12 @@ Pi へ GitHub 書き込み権限を置く時点で、承認の防壁は一部外
 - ホスト名とユーザー名
 - 実装時期
 - 試用後に常用するかどうかの判断基準
-- Pi 4 / 4 GB の OOM 対策。swap を使わないか、zram を使うか、USB SSD 上に swapfile を置くか。swapfile の場合は容量、`swappiness`、SSD 劣化と性能の釣り合いを決める
+- Pi 4 / 4 GB の OOM 対策。第一候補は SSD へ書き込まない zram とし、swap なし、USB SSD 上の swapfile と比べて決める。容量、`swappiness`、メモリ圧迫時の性能、SSD 劣化との釣り合いを確認する
 - `modane-co2-watcher` と相乗りさせるかどうか
 
 ### modane-co2-watcher との相乗り
 
-現行アプリは Raspberry Pi OS 64-bit、UART 接続の MH-Z19、Python 仮想環境、`/logs/co2_conces.csv` への記録を前提にしている。詳細な現行セットアップは private な `kem198/notes` にあるため、ここには複製しない。参照する時は、Front Matter の `lastmod` と Git コミット日時を合わせて確認し、古い内容と新しい内容を分ける。
+現行アプリは Raspberry Pi OS 64-bit、UART 接続の MH-Z19、Python 仮想環境、`/logs/co2_conces.csv` への記録を前提にしている。ファイル名の綴りは既存アプリの表記であり、互換性のため変更しない。詳細な現行セットアップは private な `kem198/notes` にあるため、ここには複製しない。参照する時は、Front Matter の `lastmod` と Git コミット日時を合わせて確認し、古い内容と新しい内容を分ける。
 
 - 古いセットアップメモは 2022 年作成で、`lastmod` は 2024-03-09、ファイルの最終コミットは 2024-12-30 である。GUI、LXTerminal、自動実行などの旧構成が含まれる。
 - 新しいセットアップメモは 2026-08-21 作成で、`lastmod` は 2026-09-14、ファイルの最終コミットも 2026-09-14 である。Raspberry Pi OS 64-bit、SD カード、Wi-Fi、Raspberry Pi Connect などが記録されている。
