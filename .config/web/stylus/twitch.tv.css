@@ -1,0 +1,7 @@
+/* twitch.tv */
+button[aria-label^="シアターモード"] {
+  position: absolute;
+  left: 184px;
+  bottom: 8px;
+  z-index: 10;
+}

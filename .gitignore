@@ -43,6 +43,7 @@
 !.config/systemd/user/xremap.service.example
 !.config/xremap/config.yml
 !.config/web/stylus/discord.com.css
+!.config/web/stylus/twitch.tv.css
 !.config/web/stylus/universal.css
 !.config/web/youtube/live/css4obs.txt
 !.config/zsh/.zshrc
