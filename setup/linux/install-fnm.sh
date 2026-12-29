@@ -17,10 +17,9 @@ function main {
 
     # 公式インストーラーを一時ファイルへ落としてから実行する。
     # curl | bash は接続が切れた時に途中まで実行される恐れがあるため。
-    local installer
+    # EXIT trap から参照するため、local にはしない。
     installer="$(mktemp)"
-    # local 変数は終了時に消えるため、%q でエスケープしたパスを登録する。
-    trap "rm -f $(printf %q "$installer")" EXIT
+    trap 'rm -f "$installer"' EXIT
     curl -fsSL https://fnm.vercel.app/install -o "$installer"
     bash "$installer" --skip-shell
     "${XDG_DATA_HOME:-$HOME/.local/share}/fnm/fnm" --version
