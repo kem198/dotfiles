@@ -1,4 +1,14 @@
-﻿# エラーが発生した時点で処理を中断する
+﻿# WSL 等の UTF-8 端末でも winget の出力が化けないよう、コンソールを UTF-8 にする
+try
+{
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+}
+catch
+{
+    # コンソールが無い環境では何もしない
+}
+
+# エラーが発生した時点で処理を中断する
 $ErrorActionPreference = 'Stop'
 # winget の成否は終了コードで判定するため、失敗で中断しない
 $PSNativeCommandUseErrorActionPreference = $false
