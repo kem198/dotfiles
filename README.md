@@ -49,8 +49,6 @@ bash ~/dotfiles/setup/linux/setup.sh
 
 ### Windows
 
-clone は Windows 側に置き、スクリプトは Windows の PowerShell から実行する。
-
 1. 管理者権限で Windows PowerShell を起動する。
 2. dotfiles を取得する。Git が無ければ `winget install -e --id Git.Git` で入れる。
 
@@ -68,8 +66,6 @@ clone は Windows 側に置き、スクリプトは Windows の PowerShell か�
 5. [.wslconfig](.config/WSL/.wslconfig) を `%UserProfile%` へ配置する。
 
 ### WSL
-
-clone は WSL 側に置き、スクリプトは WSL から実行する。
 
 1. 管理者権限で Windows PowerShell を起動し、WSL をインストールする。
 
