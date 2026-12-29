@@ -82,7 +82,6 @@ function main {
         'WinMerge.WinMerge'
         'WiresharkFoundation.Wireshark'
         'xanderfrangos.twinkletray'
-        'yuru7.HackGen'
     )
 
     # Microsoft Store からインストールするアプリケーションの配列を定義

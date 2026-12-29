@@ -33,6 +33,11 @@ curl.exe -OL https://downloadx.getuploader.com/g/63b8fe5a-1464-40cd-b21a-6ef7a01
 ########################################
 # フォント
 ########################################
+# HackGen v2.9.0
+# https://qiita.com/tawara_/items/374f3ca0a386fab8b305
+# https://github.com/yuru7/HackGen/releases
+curl.exe -OL https://github.com/yuru7/HackGen/releases/download/v2.9.0/HackGen_v2.9.0.zip
+
 # Noto Sans Japanese
 # https://fonts.google.com/noto/specimen/Noto+Sans+JP
 curl.exe -OL https://fonts.google.com/download?family=Noto%20Sans%20JP
