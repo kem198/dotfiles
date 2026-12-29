@@ -34,13 +34,13 @@ bash ~/dotfiles/setup/linux/setup.sh
 2. dotfiles を取得する。Git が無ければ `winget install -e --id Git.Git` で入れる。
 
     ```powershell
-    git clone --recursive https://github.com/kem198/dotfiles.git $HOME\dotfiles
+    git clone --recursive https://github.com/kem198/dotfiles.git "$HOME\dotfiles"
     ```
 
 3. アプリをインストールする。
 
     ```powershell
-    powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\setup\windows\install-apps.ps1
+    powershell -ExecutionPolicy Bypass -File "$HOME\dotfiles\setup\windows\install-apps.ps1"
     ```
 
 4. [setup/windows/](setup/windows) 配下の残りを必要に応じて実行する。
