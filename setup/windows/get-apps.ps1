@@ -24,26 +24,10 @@ cd ~\Downloads
 # https://forest.watch.impress.co.jp/library/software/changekey/
 curl.exe -OL https://dforest.watch.impress.co.jp/library/c/changekey/10668/ChgKey15.LZH
 
-# サクラエディタ v2.4.2
-# https://sakura-editor.github.io/
-# https://github.com/sakura-editor/sakura/releases
-curl.exe -OL https://github.com/sakura-editor/sakura/releases/download/v2.4.2/sakura-tag-v2.4.2-build4203-a3e63915b-Win32-Release-Installer.zip
-
-# Free Video Compressor v1.0
-# HTTP 配布のため自動ダウンロードしない。必要なら公式配布元を確認して手動で取得する。
-
 # すじこ v4.1
 # http://blog.livedoor.jp/yamma_ma/archives/susico.html
 # https://ux.getuploader.com/softwares_yamma_ma/download/62
 curl.exe -OL https://downloadx.getuploader.com/g/63b8fe5a-1464-40cd-b21a-6ef7a010e467/softwares_yamma_ma/62/susico-4.1.zip
-
-
-########################################
-# ドライバー
-########################################
-# Wacom driver v6.4.0-11
-# https://tablet.wacom.co.jp/download/
-curl.exe -OL https://tablet.wacom.co.jp/download/driver/WacomTablet_6.4.0-11.exe
 
 
 ########################################
