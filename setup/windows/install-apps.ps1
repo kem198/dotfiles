@@ -64,8 +64,6 @@ function main {
         'Google.Chrome'
         'Google.GoogleDrive'
         'Google.QuickShare'
-        'Insecure.Npcap' # Wireshark が依存している
-        'LINE.LINE'
         'Logitech.OptionsPlus'
         'Microsoft.PowerToys'
         'Microsoft.VisualStudioCode'
@@ -90,6 +88,7 @@ function main {
         'XPDP32QDDFL4PK' # CLIP STUDIO PAINT
         '9P1TBXR6QDCX'   # HyperX NGENUITY
         '9PKTQ5699M62'   # iCloud
+        'XPFCC4CD725961' # LINE Desktop
     )
 
     # winget のソースを更新
