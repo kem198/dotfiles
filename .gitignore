@@ -79,10 +79,10 @@
 !setup/linux/install-fnm.sh
 !setup/linux/install-language-pack-ja.sh
 !setup/linux/install-packages.sh
-!setup/linux/install-pyenv.sh
 !setup/linux/install-rbenv.sh
 !setup/linux/install-scripts.sh
 !setup/linux/install-sheldon.sh
+!setup/linux/install-uv.sh
 !setup/linux/install-vscode-extensions.sh
 !setup/linux/link-systemd.sh
 !setup/linux/link.sh
