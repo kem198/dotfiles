@@ -23,7 +23,10 @@ function main {
     echo
     echo "Finished: $0"
     echo
-    echo "Please install Node.js:"
+    echo "Please restart your shell or run:"
+    echo "  $ source ~/.config/zsh/env.zsh"
+    echo
+    echo "Then, install Node.js:"
     echo
     echo "  $ fnm list-remote"
     echo "  $ fnm install --lts"
