@@ -68,9 +68,6 @@ function main {
     # autohotkey
     $linkHash["${DOTFILES_HOME}\.config\autohotkey\kems-ahk.ahk"] = '~\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\kems-ahk.ahk'
 
-    # azuredatastudio
-    $linkHash["${DOTFILES_HOME}\.config\azuredatastudio\User\settings.json"] = '~\AppData\Roaming\azuredatastudio\User\settings.json'
-
     # git
     $linkHash["${DOTFILES_HOME}\.config\git\config"] = '~\.config\git\config'
     $linkHash["${DOTFILES_HOME}\.config\git\ignore"] = '~\.config\git\ignore'
