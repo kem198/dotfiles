@@ -56,6 +56,7 @@
 | **ホワイトリスト**             | 🟢 `active`   | 🟩 `additive` | 全環境                  | 手書き               | Git                | —                                                | 可       | 整合性検査を追加済み                                                                          |
 | **棚卸し台帳**                 | 🟢 `active`   | ⚪ `standard` | 全環境                  | 手書き               | 文書               | —                                                | 可       | 状態・標準度・生成元の正本。ファイル一覧は持たない                                            |
 | **自作コマンド**               | 🟢 `active`   | 🟧 `personal` | WSL / Linux             | 手書き               | 自動リンク         | —                                                | 可       | 各コマンドの現行利用確認                                                                      |
+| **VS Code 拡張一覧**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | .local/bin/code-export / code-export で再生成    | 原則不可 | 2026-12-30 に実機と同期し棚卸し済み (45 件)。増減したら再生成する                                                          |
 | **Crossnote**                  | 🔵 `manual`   | 🟧 `personal` | Windows / Linux         | 手書き               | 手作業配置         | —                                                | 可       | 現行利用確認                                                                                  |
 | **Stylus**                     | 🔵 `manual`   | 🟧 `personal` | ブラウザ                | 手書き               | 手作業インポート   | —                                                | 可       | 対象サイトの現行確認                                                                          |
 | **VIA キーマップ**             | 🔵 `manual`   | 🟧 `personal` | Windows / macOS / Linux | エクスポート         | 手作業インポート   | VIA / VIA から再エクスポート                     | 原則不可 | 現行キーボードか確認                                                                          |
@@ -70,13 +71,11 @@
 | **systemd リンク**             | 🟡 `optional` | 🟧 `personal` | Linux                   | 手書き               | 手作業実行         | —                                                | 可       | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
 | **xremap**                     | 🟡 `optional` | 🟧 `personal` | Linux                   | 手書き               | 自動リンク         | —                                                | 可       | systemd 起動方法とセットで確認                                                                |
 | **日本語パッケージ**           | 🟡 `optional` | ⚪ `standard` | Ubuntu                  | 手書き               | 手作業実行         | —                                                | 可       | 現行必要性確認                                                                                |
-| **VS Code 拡張一覧**           | 🟠 `review`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | .local/bin/code-export / code-export で再生成    | 原則不可 | 現行拡張と整合させて再生成するか確認                                                          |
 | **Brewfile**                   | 🟣 `future`   | ⚪ `standard` | macOS                   | 生成                 | 手作業実行         | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認   | macOS は現在未対応。将来追加時の材料として残す                                                |
 
 ## 個別確認が残る論点
 
-1. VS Code 拡張一覧を現行拡張から再生成するか。
-2. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
+1. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
 
 ## 運用
 
