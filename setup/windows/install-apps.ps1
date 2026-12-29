@@ -1,5 +1,12 @@
 ﻿# WSL 等の UTF-8 端末でも winget の出力が化けないよう、コンソールを UTF-8 にする
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+try
+{
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+}
+catch
+{
+    # コンソールが無い環境では何もしない
+}
 
 # エラーが発生した時点で処理を中断する
 $ErrorActionPreference = 'Stop'
