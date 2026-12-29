@@ -19,8 +19,11 @@ function Install-Apps {
         [string[]]$Apps
     )
 
+    $index = 0
     $results = foreach ($app in $Apps)
     {
+        $index++
+        Write-Host "`n[$index/$($Apps.Count)] $app ($Source)" -ForegroundColor Cyan
         # -s                          : ソースを指定するオプション
         # -e                          : クエリで正確な文字列を使用するオプション
         # --id                        : インストールをアプリケーションの ID に限定するオプション
