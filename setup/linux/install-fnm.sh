@@ -17,7 +17,7 @@ function main {
 
     # 公式インストーラーを実行
     curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell
-    "$HOME/.local/share/fnm/fnm" --version
+    "${XDG_DATA_HOME:-$HOME/.local/share}/fnm/fnm" --version
 
     set +x
     echo

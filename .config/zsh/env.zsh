@@ -42,7 +42,7 @@ export LS_COLORS='ow=01;32:ex=01;00:';
 # fnm
 ########################################
 # https://github.com/Schniz/fnm#zsh
-export PATH="$XDG_DATA_HOME/fnm:$PATH"
+export PATH="${XDG_DATA_HOME:-$HOME/.local/share}/fnm:$PATH"
 if command -v fnm > /dev/null; then
     eval "$(fnm env --use-on-cd --shell zsh)"
 fi
