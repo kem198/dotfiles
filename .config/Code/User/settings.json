@@ -44,7 +44,7 @@
 
   // markdown
   "markdown.copyFiles.destination": {
-    "/**/*": "images/"
+    "/**/*": "assets/"
   },
 
   // remote
