@@ -153,12 +153,6 @@ alias a='./a.out'
 
 
 ########################################
-# code-dependency
-########################################
-alias dp='code-dependency --source ./'
-
-
-########################################
 # Docker
 ########################################
 alias dst='sudo service docker status'                              # Docker デーモンの起動状況を確認

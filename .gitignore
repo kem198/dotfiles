@@ -75,7 +75,6 @@
 
 # setup/
 !setup/linux/header.sh
-!setup/linux/install-code-dependency.sh
 !setup/linux/install-fnm.sh
 !setup/linux/install-language-pack-ja.sh
 !setup/linux/install-packages.sh
