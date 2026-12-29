@@ -1,4 +1,4 @@
-<########################################
+﻿<########################################
 PowerShell のエイリアス設定用ファイル
 設定ファイルは $PROFILE（C:\Users\%USERPROFILE%\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1）に配置する。
 
