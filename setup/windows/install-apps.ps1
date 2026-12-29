@@ -100,6 +100,7 @@ function main {
     {
         Write-Host "失敗: $($result.App) ($($result.Source)、終了コード $($result.ExitCode))"
     }
+    # コンソールごと閉じないよう、exit ではなく throw で知らせる
     if ($failed.Count -gt 0)
     {
         throw 'いくつかのアプリケーションのインストールに失敗しました。'
