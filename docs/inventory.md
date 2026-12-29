@@ -30,6 +30,7 @@
 | 対象                           | 状態          | 標準度        | OS                      | 種別                 | 配置方法           | 生成元・再生成                                   | 手編集   | 確認事項                                                                                      |
 | ------------------------------ | ------------- | ------------- | ----------------------- | -------------------- | ------------------ | ------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------- |
 | **AutoHotkey**                 | 🟢 `active`   | 🟧 `personal` | Windows                 | 手書き               | 入口を自動リンク   | —                                                | 可       | コマンド意味は Mac 等の Emacs 再現で additive、入口は personal                                |
+| **AutoHotkey JIS 入口**        | 🟢 `active`   | 🟧 `personal` | Windows                 | 手書き               | 手作業起動         | —                                                | 可       | ノート PC は JIS 入口、メイン PC は US 外付けキーボードで通常入口                                                                      |
 | **Git 個人設定 example**       | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | テンプレート         | 生成して自動リンク | —                                                | 可       | 実ファイルの置き場統一                                                                        |
 | **Git 属性**                   | 🟢 `active`   | ⚪ `standard` | 全環境                  | 手書き               | Git                | —                                                | 可       | 改行方針確認                                                                                  |
 | **Git 設定**                   | 🟢 `active`   | 🟩 `additive` | Windows / WSL / Linux   | 手書き               | 自動リンク         | —                                                | 可       | credential helper の OS 差確認                                                                |
@@ -69,15 +70,13 @@
 | **systemd リンク**             | 🟡 `optional` | 🟧 `personal` | Linux                   | 手書き               | 手作業実行         | —                                                | 可       | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化 |
 | **xremap**                     | 🟡 `optional` | 🟧 `personal` | Linux                   | 手書き               | 自動リンク         | —                                                | 可       | systemd 起動方法とセットで確認                                                                |
 | **日本語パッケージ**           | 🟡 `optional` | ⚪ `standard` | Ubuntu                  | 手書き               | 手作業実行         | —                                                | 可       | 現行必要性確認                                                                                |
-| **AutoHotkey JIS 入口**        | 🟠 `review`   | 🟧 `personal` | Windows                 | 手書き               | 手作業起動         | —                                                | 可       | 通常入口との使い分け確認                                                                      |
 | **VS Code 拡張一覧**           | 🟠 `review`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | .local/bin/code-export / code-export で再生成    | 原則不可 | 現行拡張と整合させて再生成するか確認                                                          |
 | **Brewfile**                   | 🟣 `future`   | ⚪ `standard` | macOS                   | 生成                 | 手作業実行         | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認   | macOS は現在未対応。将来追加時の材料として残す                                                |
 
 ## 個別確認が残る論点
 
 1. VS Code 拡張一覧を現行拡張から再生成するか。
-2. AutoHotkey JIS 入口と通常入口の使い分け。
-3. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
+2. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
 
 ## 運用
 
