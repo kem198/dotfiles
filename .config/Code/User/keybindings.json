@@ -1,15 +1,7 @@
 [
   {
-    "key": "alt+o",
-    "command": "type",
-    "args": {
-      "text": "<!-- omit in toc -->"
-    },
-    "when": "editorLangId == 'markdown' && editorTextFocus"
-  },
-  {
     "key": "alt+p",
-    "command": "markdown-preview-enhanced.openPreviewToTheSide",
+    "command": "markdown.showPreviewToSide",
     "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
   },
   {
@@ -90,15 +82,5 @@
     "key": "ctrl+p",
     "command": "svg.showPreviewToSide",
     "when": "editorLangId == 'xml'"
-  },
-  {
-    "key": "ctrl+k v",
-    "command": "markdown-preview-enhanced.openPreviewToTheSide",
-    "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
-  },
-  {
-    "key": "ctrl+k v",
-    "command": "-markdown-preview-enhanced.openPreviewToTheSide",
-    "when": "editorLangId == 'markdown'"
   }
 ]
