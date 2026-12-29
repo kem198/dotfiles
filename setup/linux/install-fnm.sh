@@ -1,0 +1,39 @@
+#!/bin/bash
+
+set -euo pipefail
+
+# コマンドのトレースは、秘密情報を含む値まで表示する可能性があるため明示時のみ有効化する。
+if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
+    set -x
+fi
+bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
+
+# Node.js バージョン管理 fnm インストール
+# https://github.com/Schniz/fnm#using-a-script-macoslinux
+# シェル設定は dotfiles の env.zsh で行うため、インストーラーには触らせない。
+
+function main {
+    cd
+
+    # 公式インストーラーを実行
+    curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell
+    "$HOME/.local/share/fnm/fnm" --version
+
+    set +x
+    echo
+    echo "Finished: $0"
+    echo
+    echo "Please install Node.js:"
+    echo
+    echo "  $ fnm list-remote"
+    echo "  $ fnm install --lts"
+    echo "  $ fnm install X.Y.Z"
+    echo "  $ fnm list"
+    echo
+    echo "Set global version and check:"
+    echo
+    echo "  $ fnm default X.Y.Z"
+    echo "  $ node --version"
+}
+
+main
