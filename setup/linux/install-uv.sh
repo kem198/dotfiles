@@ -20,9 +20,9 @@ function main {
     # curl | sh は接続が切れた時に途中まで実行される恐れがあるため。
     local installer
     installer="$(mktemp)"
+    trap 'rm -f "$installer"' EXIT
     curl -LsSf https://astral.sh/uv/install.sh -o "$installer"
     env UV_NO_MODIFY_PATH=1 sh "$installer"
-    rm -f "$installer"
     "$HOME/.local/bin/uv" --version
 
     set +x

@@ -19,9 +19,9 @@ function main {
     # curl | bash は接続が切れた時に途中まで実行される恐れがあるため。
     local installer
     installer="$(mktemp)"
+    trap 'rm -f "$installer"' EXIT
     curl -fsSL https://fnm.vercel.app/install -o "$installer"
     bash "$installer" --skip-shell
-    rm -f "$installer"
     "${XDG_DATA_HOME:-$HOME/.local/share}/fnm/fnm" --version
 
     set +x
