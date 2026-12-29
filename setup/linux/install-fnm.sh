@@ -15,8 +15,13 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 function main {
     cd
 
-    # 公式インストーラーを実行
-    curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell
+    # 公式インストーラーを一時ファイルへ落としてから実行する。
+    # curl | bash は接続が切れた時に途中まで実行される恐れがあるため。
+    local installer
+    installer="$(mktemp)"
+    curl -fsSL https://fnm.vercel.app/install -o "$installer"
+    bash "$installer" --skip-shell
+    rm -f "$installer"
     "${XDG_DATA_HOME:-$HOME/.local/share}/fnm/fnm" --version
 
     set +x
