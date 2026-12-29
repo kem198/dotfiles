@@ -49,15 +49,6 @@ fi
 
 
 ########################################
-# pyenv
-########################################
-# https://github.com/pyenv/pyenv?tab=readme-ov-file#set-up-your-shell-environment-for-pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-
-
-########################################
 # rbenv
 ########################################
 export PATH="$HOME/.rbenv/bin:$PATH"
@@ -99,9 +90,6 @@ case ${OSTYPE} in
 
         # bin
         export PATH="$PATH:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin"
-
-        # pyenv
-        export PATH="$PATH:$HOME/.pyenv/shims"
 
         # Postgres.app
         export PATH="$PATH:/Applications/Postgres.app/Contents/Versions/latest/bin"
