@@ -5,6 +5,14 @@
     "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
   },
   {
+    "key": "ctrl+b",
+    "command": "editor.action.insertSnippet",
+    "args": {
+      "snippet": "**${TM_SELECTED_TEXT:$1}**$0"
+    },
+    "when": "editorTextFocus && (editorLangId == 'markdown' || editorLangId == 'mdx')"
+  },
+  {
     "key": "ctrl+shift+oem_2",
     "command": "editor.action.blockComment",
     "when": "editorTextFocus && !editorReadonly"
