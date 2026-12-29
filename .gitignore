@@ -21,7 +21,6 @@
 !.config/Code/User/settings.json
 !.config/Microsoft.WindowsTerminal/LocalState/settings.json
 !.config/VIA/Keymap-K7 Max RGB-20-19-45.json
-!.config/VIA/nuphy_air60_v2.layout.json
 !.config/WinMerge/wmignore.flt
 !.config/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
 !.config/autohotkey/libs/IMEv2.ahk
@@ -33,7 +32,6 @@
 !.config/autohotkey/kems-ahk.ahk
 !.config/autohotkey/kems-ahk-jis.ahk
 !.config/brewfile/Brewfile
-!.config/crossnote/style.less
 !.config/git/config
 !.config/git/ignore
 !.config/git/local.example
