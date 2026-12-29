@@ -76,7 +76,6 @@
 # setup/
 !setup/linux/header.sh
 !setup/linux/install-code-dependency.sh
-!setup/linux/install-jekyll.sh
 !setup/linux/install-language-pack-ja.sh
 !setup/linux/install-nvm.sh
 !setup/linux/install-packages.sh
