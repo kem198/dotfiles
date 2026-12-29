@@ -1,4 +1,4 @@
-# エラーが発生した時点で処理を中断する
+﻿# エラーが発生した時点で処理を中断する
 $ErrorActionPreference = 'Stop'
 # winget の成否は終了コードで判定するため、失敗で中断しない
 $PSNativeCommandUseErrorActionPreference = $false

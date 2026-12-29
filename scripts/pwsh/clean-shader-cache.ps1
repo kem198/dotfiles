@@ -1,4 +1,4 @@
-<#
+﻿<#
 .EXECUTE (on WSL)
     powershell.exe -ExecutionPolicy Bypass -File "$(wslpath -w "$PWD/clean-shader-cache.ps1")"
 
