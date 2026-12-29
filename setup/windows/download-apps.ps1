@@ -24,10 +24,10 @@ cd ~\Downloads
 # https://forest.watch.impress.co.jp/library/software/changekey/
 curl.exe -OL https://dforest.watch.impress.co.jp/library/c/changekey/10668/ChgKey15.LZH
 
-# すじこ v4.1
+# すじこ v5.0
 # http://blog.livedoor.jp/yamma_ma/archives/susico.html
-# https://ux.getuploader.com/softwares_yamma_ma/download/62
-curl.exe -OL https://downloadx.getuploader.com/g/63b8fe5a-1464-40cd-b21a-6ef7a010e467/softwares_yamma_ma/62/susico-4.1.zip
+# 直接ダウンロードできないため、ダウンロードページを開く
+Start-Process https://uu.getuploader.com/softwares_yamma_ma/download/145
 
 
 ########################################
