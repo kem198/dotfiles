@@ -1,8 +1,6 @@
 <!-- omit in toc -->
 # dotfiles
 
-セットアップは [Setup](#setup) を参照。
-
 <!-- omit in toc -->
 ## TOC
 
