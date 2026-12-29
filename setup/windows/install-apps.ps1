@@ -1,0 +1,108 @@
+# エラーが発生した時点で処理を中断する
+$ErrorActionPreference = 'Stop'
+# winget の成否は終了コードで判定するため、失敗で中断しない
+$PSNativeCommandUseErrorActionPreference = $false
+
+function Install-Apps {
+    param(
+        [string]$Source,
+        [string[]]$Apps
+    )
+
+    $results = @()
+    foreach ($app in $Apps)
+    {
+        # -s                          : ソースを指定するオプション
+        # -e                          : クエリで正確な文字列を使用するオプション
+        # --id                        : インストールをアプリケーションの ID に限定するオプション
+        # --accept-source-agreements  : ソースの使用許諾契約に同意するオプション
+        # --accept-package-agreements : パッケージの使用許諾契約に同意するオプション
+        winget install -s $Source -e --id $app --accept-source-agreements --accept-package-agreements
+        $exitCode = $LASTEXITCODE
+        # インストール済み・更新なしは失敗として扱わない
+        # -1978335189: APPINSTALLER_CLI_ERROR_UPDATE_NOT_APPLICABLE
+        # -1978335135: APPINSTALLER_CLI_ERROR_PACKAGE_ALREADY_INSTALLED
+        # -1978334963: APPINSTALLER_CLI_ERROR_INSTALL_ALREADY_INSTALLED
+        $status = switch ($exitCode)
+        {
+            0 { '成功' }
+            -1978335189 { 'インストール済み' }
+            -1978335135 { 'インストール済み' }
+            -1978334963 { 'インストール済み' }
+            default { '失敗' }
+        }
+        $results += [PSCustomObject]@{ App = $app; Source = $Source; Status = $status; ExitCode = $exitCode }
+    }
+    return $results
+}
+
+function main {
+    # winget リポジトリからインストールするアプリケーションの配列を定義
+    $WINGET_APPS = @(
+        '7zip.7zip'
+        'AntibodySoftware.WizTree'
+        'ASRock.PolychromeRGB'
+        'AutoHotkey.AutoHotkey'
+        'Avidemux.Avidemux'
+        'Bitwarden.Bitwarden'
+        'BlenderFoundation.Blender'
+        'Brave.Brave'
+        'ClémentGrennerat.ThreeFingerDrag'
+        'Discord.Discord'
+        'Docker.DockerDesktop'
+        'Git.Git'
+        'Google.Chrome'
+        'Google.GoogleDrive'
+        'Google.QuickShare'
+        'Insecure.Npcap' # Wireshark が依存している
+        'LINE.LINE'
+        'Logitech.OptionsPlus'
+        'Microsoft.PowerToys'
+        'Microsoft.VisualStudioCode'
+        'Microsoft.WindowsTerminal'
+        'NickeManarin.ScreenToGif'
+        'Obsidian.Obsidian'
+        'OBSProject.OBSStudio'
+        'Postman.Postman'
+        'sakura-editor.sakura'
+        'SoftSea.FreeVideoCompressor'
+        'Valve.Steam'
+        'Wacom.WacomTabletDriver'
+        'WinMerge.WinMerge'
+        'WiresharkFoundation.Wireshark'
+        'xanderfrangos.twinkletray'
+    )
+
+    # Microsoft Store からインストールするアプリケーションの配列を定義
+    $MSSTORE_APPS = @(
+        '9NSBB9XTJW86'   # A5:SQL Mk-2
+        '9P8JQ0JJSTLL'   # Amazon Kindle: Reading App
+        'XPDP32QDDFL4PK' # CLIP STUDIO PAINT
+        '9P1TBXR6QDCX'   # HyperX NGENUITY
+        '9PKTQ5699M62'   # iCloud
+    )
+
+    # winget のソースを更新
+    winget source update
+
+    $results = @()
+    $results += Install-Apps -Source winget -Apps $WINGET_APPS
+    $results += Install-Apps -Source msstore -Apps $MSSTORE_APPS
+
+    # 結果を集計して表示する
+    $installed = @($results | Where-Object { $_.Status -eq 'インストール済み' })
+    $succeeded = @($results | Where-Object { $_.Status -eq '成功' })
+    $failed = @($results | Where-Object { $_.Status -eq '失敗' })
+    Write-Host ''
+    Write-Host "成功: $($succeeded.Count) 件 / インストール済み: $($installed.Count) 件 / 失敗: $($failed.Count) 件"
+    foreach ($result in $failed)
+    {
+        Write-Host "失敗: $($result.App) ($($result.Source)、終了コード $($result.ExitCode))"
+    }
+    if ($failed.Count -gt 0)
+    {
+        exit 1
+    }
+}
+
+main
