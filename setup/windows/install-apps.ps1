@@ -9,15 +9,15 @@ function Install-Apps {
         [string[]]$Apps
     )
 
-    $results = @()
-    foreach ($app in $Apps)
+    $results = foreach ($app in $Apps)
     {
         # -s                          : ソースを指定するオプション
         # -e                          : クエリで正確な文字列を使用するオプション
         # --id                        : インストールをアプリケーションの ID に限定するオプション
         # --accept-source-agreements  : ソースの使用許諾契約に同意するオプション
         # --accept-package-agreements : パッケージの使用許諾契約に同意するオプション
-        winget install -s $Source -e --id $app --accept-source-agreements --accept-package-agreements
+        # 出力が関数の戻り値に混ざらないよう、表示は Out-Host へ回す
+        winget install -s $Source -e --id $app --accept-source-agreements --accept-package-agreements | Out-Host
         $exitCode = $LASTEXITCODE
         # インストール済み・更新なしは失敗として扱わない
         # -1978335189: APPINSTALLER_CLI_ERROR_UPDATE_NOT_APPLICABLE
@@ -31,7 +31,7 @@ function Install-Apps {
             -1978334963 { 'インストール済み' }
             default { '失敗' }
         }
-        $results += [PSCustomObject]@{ App = $app; Source = $Source; Status = $status; ExitCode = $exitCode }
+        [PSCustomObject]@{ App = $app; Source = $Source; Status = $status; ExitCode = $exitCode }
     }
     return $results
 }
@@ -85,9 +85,10 @@ function main {
     # winget のソースを更新
     winget source update
 
-    $results = @()
-    $results += Install-Apps -Source winget -Apps $WINGET_APPS
-    $results += Install-Apps -Source msstore -Apps $MSSTORE_APPS
+    $results = @(
+        Install-Apps -Source winget -Apps $WINGET_APPS
+        Install-Apps -Source msstore -Apps $MSSTORE_APPS
+    )
 
     # 結果を集計して表示する
     $installed = @($results | Where-Object { $_.Status -eq 'インストール済み' })
