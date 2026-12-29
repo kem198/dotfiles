@@ -10,7 +10,7 @@
     "args": {
       "snippet": "**${TM_SELECTED_TEXT:$1}**$0"
     },
-    "when": "editorTextFocus && (editorLangId == 'markdown' || editorLangId == 'mdx')"
+    "when": "editorTextFocus && !editorReadonly && (editorLangId == 'markdown' || editorLangId == 'mdx')"
   },
   {
     "key": "ctrl+shift+oem_2",
