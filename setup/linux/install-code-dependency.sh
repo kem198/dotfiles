@@ -8,9 +8,6 @@ if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
 fi
 bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 
-# 先に volta をインストールしてから実行する
-# setup/linux/install-volta.sh
-
 # Ref:
 # - [JavaScript・TypeScriptのimport・exportの依存関係を可視化するcode-dependencyの紹介 \| himenon.github.io](https://himenon.github.io/docs/javascript/introduction-code-dependency/)
 # - [Himenon/code-dependency: A work efficiency tool for visualizing code dependencies on a browser.](https://github.com/Himenon/code-dependency)
