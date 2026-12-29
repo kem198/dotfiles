@@ -44,7 +44,6 @@
 
   // markdown
   "markdown.copyFiles.destination": {
-    "/notes/**/*": "/assets/${documentBaseName}/",
     "/**/*": "images/"
   },
 
