@@ -1,6 +1,8 @@
 <!-- omit in toc -->
 # dotfiles
 
+Windows / WSL の開発環境の設定ファイル集。
+
 <!-- omit in toc -->
 ## TOC
 
