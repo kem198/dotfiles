@@ -10,10 +10,6 @@
     "when": "editorTextFocus && !editorReadonly"
   },
   {
-    "key": "ctrl+shift+b",
-    "command": "workbench.action.toggleSidebarVisibility"
-  },
-  {
     "key": "ctrl+r",
     "command": "git.refresh"
   },
@@ -21,16 +17,6 @@
     "key": "ctrl+0",
     "command": "workbench.action.focusFirstEditorGroup",
     "when": "sideBarFocus"
-  },
-  {
-    "key": "alt+left",
-    "command": "markdowntable.moveLeft",
-    "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
-  },
-  {
-    "key": "alt+right",
-    "command": "markdowntable.moveRight",
-    "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
   },
   {
     "key": "ctrl+tab",
@@ -77,10 +63,5 @@
   {
     "key": "alt+x",
     "command": "extension.toggleLineEndings"
-  },
-  {
-    "key": "ctrl+p",
-    "command": "svg.showPreviewToSide",
-    "when": "editorLangId == 'xml'"
   }
 ]
