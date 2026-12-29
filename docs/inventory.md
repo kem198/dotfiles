@@ -57,11 +57,10 @@
 | **棚卸し台帳**                 | 🟢 `active`   | ⚪ `standard` | 全環境                  | 手書き               | 文書               | —                                                | 可       | 状態・標準度・生成元の正本。ファイル一覧は持たない                                            |
 | **自作コマンド**               | 🟢 `active`   | 🟧 `personal` | WSL / Linux             | 手書き               | 自動リンク         | —                                                | 可       | 各コマンドの現行利用確認                                                                      |
 | **VS Code 拡張一覧**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | .local/bin/code-export / code-export で再生成    | 原則不可 | 2026-12-30 に実機と同期し棚卸し済み (45 件)。増減したら再生成する                                                          |
-| **Crossnote**                  | 🔵 `manual`   | 🟧 `personal` | Windows / Linux         | 手書き               | 手作業配置         | —                                                | 可       | 現行利用確認                                                                                  |
-| **Stylus**                     | 🔵 `manual`   | 🟧 `personal` | ブラウザ                | 手書き               | 手作業インポート   | —                                                | 可       | 対象サイトの現行確認                                                                          |
-| **VIA キーマップ**             | 🔵 `manual`   | 🟧 `personal` | Windows / macOS / Linux | エクスポート         | 手作業インポート   | VIA / VIA から再エクスポート                     | 原則不可 | 現行キーボードか確認                                                                          |
-| **WinMerge**                   | 🔵 `manual`   | 🟩 `additive` | Windows                 | 手書き               | 手作業配置         | —                                                | 可       | 現行利用確認                                                                                  |
-| **YouTube / OBS CSS**          | 🔵 `manual`   | 🟧 `personal` | Windows / ブラウザ      | 手書き               | 手作業配置         | —                                                | 可       | 現行利用確認                                                                                  |
+| **Stylus**                     | 🔵 `manual`   | 🟧 `personal` | ブラウザ                | 手書き               | 手作業インポート   | —                                                | 可       | 2026-12-30 に 3 件とも現行確認済み (discord.com、twitch.tv、universal)                                                                          |
+| **VIA キーマップ**             | 🔵 `manual`   | 🟧 `personal` | Windows / macOS / Linux | エクスポート         | 手作業インポート   | VIA / VIA から再エクスポート                     | 原則不可 | 2026-12-30 に現行確認済み。Keychron K7 Max RGB のみ。NuPhy Air60 v2 は使っていないため削除                                                                          |
+| **WinMerge**                   | 🔵 `manual`   | 🟩 `additive` | Windows                 | 手書き               | 手作業配置         | —                                                | 可       | 2026-12-30 に現行確認済み                                                                                  |
+| **YouTube / OBS CSS**          | 🔵 `manual`   | 🟧 `personal` | Windows / ブラウザ      | 手書き               | 手作業配置         | —                                                | 可       | 2026-12-30 に現行確認済み                                                                                  |
 | **直接ダウンロード**           | 🔵 `manual`   | 🟧 `personal` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | winget / Store に無いものだけ (ChangeKey、すじこ、HackGen、Noto Sans JP)。HTTP 取得は廃止済み                                       |
 | **CapsLock→F13 レジストリ**    | 🟡 `optional` | 🟧 `personal` | Windows                 | 手書き               | 手作業適用         | —                                                | 可       | キーマップ入口。適用・復元手順を台帳化し、実機反映は dry-run とバックアップ必須               |
 | **Microsoft Store アプリ一覧** | 🟡 `optional` | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う                             |
@@ -75,7 +74,7 @@
 
 ## 個別確認が残る論点
 
-1. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
+1. 手作業配置は 2026-12-30 に現行確認済みで、manual のまま明文化する。自動化はしない。
 
 ## 運用
 
