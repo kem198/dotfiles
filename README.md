@@ -28,22 +28,10 @@ bash ~/dotfiles/setup/linux/setup.sh
 ### Ubuntu
 
 ```shell
-# 必須パッケージの存在を確認する
-type "sudo" ; type "git"
+# sudo と git が無ければ入れる
+apt-get update && apt-get install -y sudo git
 
-# 存在しなければインストールする
-# sudo
-apt-get update && apt-get upgrade -y
-apt-get install -y sudo
-
-# git
-sudo apt-get update && sudo apt-get upgrade -y
-sudo apt-get install -y git
-
-# dotfiles を取得する
 git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
-
-# セットアップ用スクリプトを実行する
 bash ~/dotfiles/setup/linux/setup.sh
 ```
 
@@ -56,7 +44,7 @@ bash ~/dotfiles/setup/linux/setup.sh
     git clone --recursive https://github.com/kem198/dotfiles.git $HOME\dotfiles
     ```
 
-3. 管理者権限でアプリをインストールする。
+3. アプリをインストールする。
 
     ```powershell
     powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\setup\windows\install-apps.ps1
@@ -85,84 +73,31 @@ bash ~/dotfiles/setup/linux/setup.sh
 
 ### ホワイトリスト形式の .gitignore
 
-```shell
-.
-└── .gitignore
-```
-
-当 dotfiles 用の `.gitignore` はホワイトリスト形式での記述を行い、`.gitignore` で指定したファイルのみしか Git の管理下に入らないようにしている。
-
-こうすることで、新しく追加したファイルに秘匿すべき情報が含まれていた際に、誤ってコミットしてしまうミスを防げる。
+`.gitignore` はホワイトリスト形式で、指定したファイルだけが Git の管理下に入る。秘匿すべき情報の誤コミットを防ぐため。
 
 ### Git のキャッシュ削除手順
 
-- `.gitignore_global` を設定する前にコミットをしてしまった。
-- 過去に追跡対象としてコミットしたファイルを `.gitignore` で追跡対象外にしたい。
-- `.gitignore` を整理したので追跡対象の設定が問題ないか確認したい。
-
-これらに該当する場合は Git のキャッシュ削除が必要になる。
-
-次のコマンドを順に実行して対応する。
+追跡対象を変えた時は、Git のキャッシュを消して張り直す。
 
 ```shell
-# cd
 cd ~/dotfiles
-
-# Git のキャッシュをすべてのファイルから削除する
 git rm --cached -r .
-
-# 全てのファイルをステージングする
 git add -vA
-
-# コミット対象のファイルが変更を加えたファイルのみであるか確認する
 git status -s
-
-# コミットする
 git commit -m '[commit comments]'
 ```
 
 ### PowerShell でスクリプトを実行する
 
-PowerShell はネットワークから取得したスクリプトファイル `***.ps1` がデフォルトで実行できない。このため、スクリプトの実行前に実行ポリシーの変更が必要となる。
+既定では `.ps1` を実行できない。プロセス内だけ実行ポリシーを変えるか、`-ExecutionPolicy Bypass` を付けて実行する。
 
-一時的に実行ポリシーを変更する場合は下記の手順で行う。
-
-1. 管理者権限で PowerShell を実行する。
-2. 現在の実行ポリシーを確認する。
-
-    ```powershell
-    # 実行ポリシーを確認する
-    > Get-ExecutionPolicy
-    Restricted # 既定の実行ポリシー。構成ファイルのロードやスクリプトの実行が行えない
-    ```
-
-3. 実行ポリシーを一時的に変更する。
-
-    ```powershell
-    # そのプロセスでのみ有効にする
-    # Set-ExecutionPolicy -ExecutionPolicy [実行ポリシー] -Scope [スコープ]
-    # RemoteSigned ... 署名されたスクリプトが実行できる実行ポリシー
-    # Process      ... 実行ポリシーを現在の PowerShell プロセスのみに影響させる
-    > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
-
-    実行ポリシーの変更
-    実行ポリシーは、信頼されていないスクリプトからの保護に役立ちます。実行ポリシーを変更すると、about_Execution_Policies のヘルプ トピック
-    (https://go.microsoft.com/fwlink/?LinkID=135170) で説明されているセキュリティ上の危険にさらされる可能性があります。実行ポリシーを変更しますか?
-    [Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"): y
-
-    # 確認する
-    > Get-ExecutionPolicy
-    RemoteSigned
-
-    # スクリプトを実行する
-    > hoge.ps1
-    ```
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+```
 
 ### Windows Terminal の GUID 復元手順
 
-Windows Terminal の設定ファイルを上書きする際、環境によっては WSL を Windows Terminal で実行できなくなる場合がある。Ubuntu のバージョンに紐づけられた GUID が上書き前後で変わってしまったため。（※ 理解が正確でないかも）
-
-この場合、下記の手順で上書き前の GUID を復元する。
+設定ファイルの上書きで WSL のプロファイル GUID が変わり、実行できなくなる場合がある。その場合は上書き前の GUID を復元する。
 
 1. `Ctrl + ,` で設定を開く。
 2. `新しいプロファイルを追加します` を選択する。
