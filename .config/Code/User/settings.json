@@ -23,15 +23,11 @@
   "editor.minimap.size": "fit",
   "editor.mouseWheelZoom": true,
   "editor.renderWhitespace": "trailing",
-  "editor.stickyScroll.enabled": true,
 
   // explorer
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmPasteNative": false,
   "explorer.sortOrderLexicographicOptions": "unicode",
-
-  // extensions
-  "extensions.autoUpdate": "on",
 
   // files
   "files.autoGuessEncoding": true,
@@ -48,8 +44,7 @@
 
   // markdown
   "markdown.copyFiles.destination": {
-    "/notes/**/*": "/assets/${documentBaseName}/",
-    "/**/*": "images/"
+    "/**/*": "assets/"
   },
 
   // remote
@@ -178,7 +173,7 @@
   "github.copilot.enable": {
     "*": false
   },
-  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.nextEditSuggestions.enabled": false,
 
   // gitlens
   "gitlens.currentLine.format": "${author, }${agoOrDateShort}${' via 'pullRequest}${ // message|50?}",
@@ -268,8 +263,7 @@
   // Language-Specific Settings
   ////////////////////////////////////////
   "[html]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
+    "editor.tabSize": 2
   },
   "[ini]": {
     // ファイルを ini として自動認識しない
@@ -277,30 +271,21 @@
     "workbench.editor.languageDetection": false
   },
   "[javascript]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
+    "editor.tabSize": 2
   },
   "[javascriptreact]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
+    "editor.tabSize": 2
   },
   "[markdown][mdx]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.tabSize": 4,
     "files.trimTrailingWhitespace": false
-  },
-  "[python]": {
-    "editor.formatOnType": false
   },
   "[sql]": {
     "editor.defaultFormatter": "inferrinizzard.prettier-sql-vscode"
   },
   "[typescript]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
+    "editor.tabSize": 2
   },
   "[typescriptreact]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
+    "editor.tabSize": 2
   }
 }
