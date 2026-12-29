@@ -24,7 +24,10 @@ function main {
     echo
     echo "Finished: $0"
     echo
-    echo "Please install Python:"
+    echo "Please restart your shell or run:"
+    echo "  $ source ~/.zshenv"
+    echo
+    echo "Then, install Python:"
     echo
     echo "  $ uv python list"
     echo "  $ uv python install X.Y.Z"
