@@ -5,9 +5,10 @@ function main {
     # インストールするアプリケーションのハッシュテーブルを定義
     $APPS = @(
         '9NSBB9XTJW86'   # A5:SQL Mk-2
+        '9P8JQ0JJSTLL'   # Amazon Kindle: Reading App
         'XPDP32QDDFL4PK' # CLIP STUDIO PAINT
-        '9PGCV4V3BK4W'   # DevToys
         '9P1TBXR6QDCX'   # HyperX NGENUITY
+        '9PKTQ5699M62'   # iCloud
     )
 
     # winget のソースを更新
