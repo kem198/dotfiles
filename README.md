@@ -1,12 +1,7 @@
 <!-- omit in toc -->
 # dotfiles
 
-Windows / WSL は [Windows](#windows) と [WSL](#wsl) を参照。Linux では次の通り。
-
-```shell
-git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
-bash ~/dotfiles/setup/linux/setup.sh
-```
+セットアップは [Setup](#setup) を参照。
 
 <!-- omit in toc -->
 ## TOC
