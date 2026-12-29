@@ -1,6 +1,8 @@
 <!-- omit in toc -->
 # dotfiles
 
+Windows / WSL の開発環境の設定ファイル集。
+
 <!-- omit in toc -->
 ## TOC
 
@@ -44,7 +46,6 @@ bash ~/dotfiles/setup/linux/setup.sh
     ```
 
 4. [setup/windows/](setup/windows) 配下の残りを必要に応じて実行する。
-5. [.wslconfig](.config/WSL/.wslconfig) を `%UserProfile%` へ配置する。
 
 ### WSL
 
