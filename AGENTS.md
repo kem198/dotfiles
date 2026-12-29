@@ -5,6 +5,7 @@
 ## 対象と方針
 
 - 主対象は Windows / WSL。独立した Ubuntu 環境は `optional`、Arch Linux は `legacy`、macOS は現在未対応の `future` とする。
+- Windows / WSL では clone を両側に置き、Windows 側のスクリプトは Windows の PowerShell から、WSL 側のスクリプトは WSL から実行する。実行場所を混ぜない (2026-12-30 決定)。
 - 標準から大きく外れた構成はなるべく避ける。標準操作を消さず、近道は追加する。
 - キーマップ置き換えは Mac 等の Emacs コマンド再現であり、入口だけ CapsLock → F13 にする。
 - XDG Base Directory は Linux / WSL の配置規約として扱う。Windows アプリ設定の保存場所とは分ける。

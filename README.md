@@ -1,6 +1,10 @@
 <!-- omit in toc -->
 # dotfiles
 
+Windows / WSL では、Windows 側と WSL 側の両方に clone して、それぞれの環境からセットアップを実行する。詳細は [Windows and WSL](#windows-and-wsl) を参照。
+
+Linux では次の通り。
+
 ```shell
 git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
 bash ~/dotfiles/setup/linux/setup.sh
@@ -69,7 +73,27 @@ bash ~/dotfiles/setup/linux/setup.sh
 
 ### Windows and WSL
 
-1. Windows PowerShell を管理者権限で起動し、次のコマンドを実行して WSL をセットアップする。
+Windows 側と WSL 側で分けてセットアップする。clone は両側に置き、Windows 側のスクリプトは Windows の PowerShell から、WSL 側のスクリプトは WSL から実行する。WSL から Windows 側のスクリプトを呼ぶと文字コードや権限で摩擦が出るため、実行場所を混ぜない。
+
+1. Windows 側をセットアップする。
+
+    1. 管理者権限で Windows PowerShell を起動する。
+    2. dotfiles を取得する。Git が無ければ先に `winget install -e --id Git.Git` で入れる。
+
+        ```powershell
+        git clone --recursive https://github.com/kem198/dotfiles.git $HOME\dotfiles
+        ```
+
+    3. アプリをインストールする。管理者権限のまま実行すると、インストーラーごとの UAC 確認が出ない。
+
+        ```powershell
+        powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\setup\windows\install-apps.ps1
+        ```
+
+    4. [setup/windows/](setup/windows) 配下の残りのスクリプト (`link.ps1`、`download-apps.ps1`、レジストリファイル) を必要に応じて実行する。
+    5. [.wslconfig](.config/WSL/.wslconfig) を `%UserProfile%` ( `C:\Users\[username]` ) へ配置する。
+
+2. WSL をセットアップする。
 
     ```powershell
     wsl --install
@@ -77,14 +101,7 @@ bash ~/dotfiles/setup/linux/setup.sh
 
     - 参考) [WSL のインストール | Microsoft Learn](https://learn.microsoft.com/ja-jp/windows/wsl/install)
 
-2. (Arch Linux のみ) [yuk7/ArchWSL](https://github.com/yuk7/ArchWSL) を使用して WSL へ Arch Linux をインストール・初期設定する。
-    - 参考) [インストール方法 | ArchWSL official documentation](https://wsldl-pg.github.io/ArchW-docs/locale/ja-JP/How-to-Setup/)
-
-3. [.wslconfig](.config/WSL/.wslconfig) を `%UserProfile%` ( `C:\Users\[username]` ) へ配置する。
-
-4. WSL 環境のホームディレクトリ上で各環境ごとのセットアップ手順を実行する。
-
-5. [setup/windows/](setup/windows) 配下のスクリプトを順次実行する。
+3. WSL 側をセットアップする。WSL 環境のホームディレクトリ上で、Ubuntu の手順を実行する。
 
 ### MacOS
 
