@@ -58,6 +58,7 @@
 | **VIA キーマップ**             | 🔵 `manual`   | 🟧 `personal` | Windows / macOS / Linux | エクスポート         | 手作業インポート   | VIA / VIA から再エクスポート                     | 原則不可 | 現行キーボードか確認                                                                          |
 | **WinMerge**                   | 🔵 `manual`   | 🟩 `additive` | Windows                 | 手書き               | 手作業配置         | —                                                | 可       | 現行利用確認                                                                                  |
 | **YouTube / OBS CSS**          | 🔵 `manual`   | 🟧 `personal` | Windows / ブラウザ      | 手書き               | 手作業配置         | —                                                | 可       | 現行利用確認                                                                                  |
+| **直接ダウンロード**           | 🔵 `manual`   | 🟧 `personal` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | winget / Store に無いものだけ (ChangeKey、すじこ、HackGen、Noto Sans JP)。HTTP 取得は廃止済み                                       |
 | **CapsLock→F13 レジストリ**    | 🟡 `optional` | 🟧 `personal` | Windows                 | 手書き               | 手作業適用         | —                                                | 可       | キーマップ入口。適用・復元手順を台帳化し、実機反映は dry-run とバックアップ必須               |
 | **Microsoft Store アプリ一覧** | 🟡 `optional` | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う                             |
 | **VS Code 拡張導入**           | 🟡 `optional` | ⚪ `standard` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | 拡張一覧再生成後に確認                                                                        |
@@ -73,7 +74,6 @@
 | **rbenv 導入**                 | 🟠 `review`   | ⚪ `standard` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | 言語ごとに標準寄りの道具を使う方針。実際に使う言語と採用ツールを個別確認                      |
 | **コード依存導入**             | 🟠 `review`   | 🟧 `personal` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | 未固定グローバル導入の要否                                                                    |
 | **自作スクリプト導入**         | 🟠 `review`   | 🟧 `personal` | WSL / Linux             | 手書き               | setup から実行     | —                                                | 可       | link.sh との責務確認                                                                          |
-| **直接ダウンロード**           | 🔴 `legacy`   | 🟧 `personal` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | 例外扱い。HTTP 取得は廃止済み。HTTPS 直接取得を winget / Store へ集約して対象ごとに撤去判断   |
 | **Brewfile**                   | 🟣 `future`   | ⚪ `standard` | macOS                   | 生成                 | 手作業実行         | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認   | macOS は現在未対応。将来追加時の材料として残す                                                |
 
 ## 個別確認が残る論点
