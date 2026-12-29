@@ -25,11 +25,11 @@ function Install-Apps {
         # -1978334963: APPINSTALLER_CLI_ERROR_INSTALL_ALREADY_INSTALLED
         $status = switch ($exitCode)
         {
-            0 { '成功' }
-            -1978335189 { 'インストール済み' }
-            -1978335135 { 'インストール済み' }
-            -1978334963 { 'インストール済み' }
-            default { '失敗' }
+            0 { 'Succeeded' }
+            -1978335189 { 'Installed' }
+            -1978335135 { 'Installed' }
+            -1978334963 { 'Installed' }
+            default { 'Failed' }
         }
         [PSCustomObject]@{ App = $app; Source = $Source; Status = $status; ExitCode = $exitCode }
     }
@@ -91,9 +91,9 @@ function main {
     )
 
     # 結果を集計して表示する
-    $installed = @($results | Where-Object { $_.Status -eq 'インストール済み' })
-    $succeeded = @($results | Where-Object { $_.Status -eq '成功' })
-    $failed = @($results | Where-Object { $_.Status -eq '失敗' })
+    $installed = @($results | Where-Object { $_.Status -eq 'Installed' })
+    $succeeded = @($results | Where-Object { $_.Status -eq 'Succeeded' })
+    $failed = @($results | Where-Object { $_.Status -eq 'Failed' })
     Write-Host ''
     Write-Host "成功: $($succeeded.Count) 件 / インストール済み: $($installed.Count) 件 / 失敗: $($failed.Count) 件"
     foreach ($result in $failed)
@@ -102,7 +102,7 @@ function main {
     }
     if ($failed.Count -gt 0)
     {
-        exit 1
+        throw 'いくつかのアプリケーションのインストールに失敗しました。'
     }
 }
 
