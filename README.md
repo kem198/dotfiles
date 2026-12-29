@@ -44,7 +44,6 @@ bash ~/dotfiles/setup/linux/setup.sh
     ```
 
 4. [setup/windows/](setup/windows) 配下の残りを必要に応じて実行する。
-5. [.wslconfig](.config/WSL/.wslconfig) を `%UserProfile%` へ配置する。
 
 ### WSL
 
