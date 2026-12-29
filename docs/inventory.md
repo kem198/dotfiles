@@ -72,16 +72,14 @@
 | **AutoHotkey JIS 入口**        | 🟠 `review`   | 🟧 `personal` | Windows                 | 手書き               | 手作業起動         | —                                                | 可       | 通常入口との使い分け確認                                                                      |
 | **VS Code 拡張一覧**           | 🟠 `review`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | .local/bin/code-export / code-export で再生成    | 原則不可 | 現行拡張と整合させて再生成するか確認                                                          |
 | **コード依存導入**             | 🟠 `review`   | 🟧 `personal` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | 未固定グローバル導入の要否                                                                    |
-| **自作スクリプト導入**         | 🟠 `review`   | 🟧 `personal` | WSL / Linux             | 手書き               | setup から実行     | —                                                | 可       | link.sh との責務確認                                                                          |
 | **Brewfile**                   | 🟣 `future`   | ⚪ `standard` | macOS                   | 生成                 | 手作業実行         | Homebrew Bundle / macOS 追加時に再生成方法を確認 | 要確認   | macOS は現在未対応。将来追加時の材料として残す                                                |
 
 ## 個別確認が残る論点
 
 1. VS Code 拡張一覧を現行拡張から再生成するか。
 2. AutoHotkey JIS 入口と通常入口の使い分け。
-3. コード依存導入、自作スクリプト導入の責務と現行利用。
-4. Node / Python / Ruby / Java のうち実際に使う言語と、各言語で採用する標準寄りの管理ツール。
-5. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
+3. コード依存導入の責務と現行利用。
+4. 手作業配置の現行利用確認と、manual として明文化するか自動化するか。
 
 ## 運用
 
