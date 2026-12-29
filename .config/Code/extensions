@@ -5,6 +5,7 @@ chrmarti.regex
 csstools.postcss
 davidanson.vscode-markdownlint
 dbaeumer.vscode-eslint
+eamodio.gitlens
 ecmel.vscode-html-css
 esbenp.prettier-vscode
 github.github-vscode-theme
@@ -22,10 +23,13 @@ mark-wiemer.vscode-autohotkey-plus-plus
 mechatroner.rainbow-csv
 mhutchie.git-graph
 moshfeu.compare-folders
+ms-azuretools.vscode-containers
 ms-azuretools.vscode-docker
 ms-ceintl.vscode-language-pack-ja
+ms-playwright.playwright
 ms-vscode-remote.remote-containers
 ms-vscode-remote.remote-wsl
+ms-vscode.extension-test-runner
 ms-vscode.powershell
 nidu.copy-json-path
 patricklee.vsnotes
