@@ -51,7 +51,6 @@
     "/notes/**/*": "/assets/${documentBaseName}/",
     "/**/*": "images/"
   },
-  "markdown.extension.list.indentationSize": "inherit",
 
   // remote
   "remote.autoForwardPortsSource": "hybrid",
@@ -193,11 +192,6 @@
   // liveServer
   "liveServer.settings.AdvanceCustomBrowserCmdLine": "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe",
 
-  // markdown-preview-enhanced
-  "markdown-preview-enhanced.breakOnSingleNewLine": false,
-  "markdown-preview-enhanced.frontMatterRenderingOption": "code block",
-  "markdown-preview-enhanced.previewTheme": "one-light.css",
-
   // markdownlint
   "markdownlint.focusMode": false,
   "markdownlint.config": {
@@ -209,15 +203,6 @@
 
   // markdowntable
   "markdowntable.showMenu.csvToTable": true,
-
-  // mcfs
-  "mcfs.notifications": {
-    "hasOpenedConnectionManager": false,
-    "hasConnectedToMC": false,
-    "dontShowConnectionManagerAlert": false,
-    "hasShownChangelog": false,
-    "hasSeenPromoForVersion": "3.0"
-  },
 
   // peacock
   "peacock.favoriteColors": [
@@ -279,33 +264,6 @@
   "trailing-spaces.backgroundColor": "rgba(255,255,0,0.3)",
   "trailing-spaces.borderColor": "rgba(255,255,100,0.15)",
 
-  // vsnotes
-  "vsnotes.defaultNoteName": "new-note",
-  "vsnotes.defaultNotePath": "~/works/notes/notes",
-  "vsnotes.defaultNoteTitle": "{dt}-{title}.{ext}",
-  "vsnotes.noteTitleConvertSpaces": "-",
-  "vsnotes.templates": ["simple", "log"],
-  "vsnotes.tokens": [
-    {
-      "type": "datetime",
-      "token": "{dt}",
-      "format": "YYYY-MM-DD",
-      "description": "Insert formatted datetime."
-    },
-    {
-      "type": "title",
-      "token": "{title}",
-      "description": "Insert note title from input box.",
-      "format": "Untitled"
-    },
-    {
-      "type": "extension",
-      "token": "{ext}",
-      "description": "Insert file vsnotes.",
-      "format": "md"
-    }
-  ],
-
   ////////////////////////////////////////
   // Language-Specific Settings
   ////////////////////////////////////////
@@ -317,9 +275,6 @@
     // ファイルを ini として自動認識しない
     // https://neos21.net/blog/2023/05/25-01.html
     "workbench.editor.languageDetection": false
-  },
-  "[java]": {
-    "editor.defaultFormatter": "redhat.java"
   },
   "[javascript]": {
     "editor.tabSize": 2,
@@ -333,9 +288,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.tabSize": 4,
     "files.trimTrailingWhitespace": false
-  },
-  "[prisma]": {
-    "editor.defaultFormatter": "Prisma.prisma"
   },
   "[python]": {
     "editor.formatOnType": false
