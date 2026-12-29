@@ -15,7 +15,6 @@ bash ~/dotfiles/setup/linux/setup.sh
 
 - [Setup](#setup)
     - [Ubuntu](#ubuntu)
-    - [Arch Linux](#arch-linux)
     - [Windows](#windows)
     - [WSL](#wsl)
     - [MacOS](#macos)
@@ -42,28 +41,6 @@ apt-get install -y sudo
 # git
 sudo apt-get update && sudo apt-get upgrade -y
 sudo apt-get install -y git
-
-# dotfiles を取得する
-git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
-
-# セットアップ用スクリプトを実行する
-bash ~/dotfiles/setup/linux/setup.sh
-```
-
-### Arch Linux
-
-```shell
-# 必須パッケージの存在を確認する
-type "sudo" ; type "git"
-
-# 存在しなければインストールする
-# sudo
-pacman -Syu --noconfirm
-pacman -S --noconfirm sudo
-
-# git
-sudo pacman -Syu --noconfirm
-sudo pacman -S --noconfirm git
 
 # dotfiles を取得する
 git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
