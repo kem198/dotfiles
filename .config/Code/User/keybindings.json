@@ -19,16 +19,6 @@
     "when": "sideBarFocus"
   },
   {
-    "key": "alt+left",
-    "command": "markdowntable.moveLeft",
-    "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
-  },
-  {
-    "key": "alt+right",
-    "command": "markdowntable.moveRight",
-    "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
-  },
-  {
     "key": "ctrl+tab",
     "command": "workbench.action.nextEditor"
   },
@@ -73,10 +63,5 @@
   {
     "key": "alt+x",
     "command": "extension.toggleLineEndings"
-  },
-  {
-    "key": "ctrl+p",
-    "command": "svg.showPreviewToSide",
-    "when": "editorLangId == 'xml'"
   }
 ]
