@@ -1,5 +1,10 @@
 [
   {
+    "key": "alt+p",
+    "command": "markdown.showPreviewToSide",
+    "when": "editorLangId == 'markdown' || editorLangId == 'mdx'"
+  },
+  {
     "key": "ctrl+shift+oem_2",
     "command": "editor.action.blockComment",
     "when": "editorTextFocus && !editorReadonly"
