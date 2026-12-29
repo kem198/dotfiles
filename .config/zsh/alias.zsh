@@ -209,18 +209,6 @@ function fsw() {
 
 
 ########################################
-# Jekyll
-########################################
-alias jkls="\
-gr && \
-cd docs && \
-echo 'jekyll serve on:' && \
-pwd && \
-echo && \
-bundle exec jekyll serve"
-
-
-########################################
 # Laravel Sail
 ########################################
 alias sail='./vendor/bin/sail'
