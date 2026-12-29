@@ -16,8 +16,13 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 function main {
     cd
 
-    # 公式インストーラーを実行
-    curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+    # 公式インストーラーを一時ファイルへ落としてから実行する。
+    # curl | sh は接続が切れた時に途中まで実行される恐れがあるため。
+    local installer
+    installer="$(mktemp)"
+    curl -LsSf https://astral.sh/uv/install.sh -o "$installer"
+    env UV_NO_MODIFY_PATH=1 sh "$installer"
+    rm -f "$installer"
     "$HOME/.local/bin/uv" --version
 
     set +x
