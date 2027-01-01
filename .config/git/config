@@ -9,10 +9,6 @@
         # git status 送信時に日本語のファイル名を正常に表示させるため
         quotepath = false
 
-[credential]
-        # ID, PASS を聞かれる頻度を減らすためキャッシュしておく設定
-        helper = wincred
-
 [diff]
         # 差分表示のアルゴリズムを histogram へ変更して見やすくする
         algorithm = histogram

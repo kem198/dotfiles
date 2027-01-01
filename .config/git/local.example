@@ -1,3 +1,8 @@
 [user]
         email = __ENTER_YOUR_EMAILADDRESS_HERE__
         name = __ENTER_YOUR_NAME_HERE__
+
+# credential helper は OS ごとに違うため、環境に合わせてここへ書く
+# Windows の例:
+# [credential]
+#         helper = manager
