@@ -209,10 +209,6 @@ alias treeaa="tree --dirsfirst -a"                                         # 隠
 ########################################
 # zsh
 ########################################
-# zmv
-alias zmvw='noglob zmv -W'   # 置換
-alias zmvnw='noglob zmv -nW' # 置換プレビュー
-
 # 配信モード
 # theme.zsh で設定している zsh プロンプト表示について以下へ再設定する。
 #
