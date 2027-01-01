@@ -42,8 +42,8 @@
 | **README**                     | 🟢 `active`   | ⚪ `standard` | 全環境                  | 手書き               | 文書               | —                                                | 可       | 入口と詳細を 1 枚で持つ。docs/ へ分けない (2027-01-01 決定) |
 | **Sheldon**                    | 🟢 `active`   | 🟧 `personal` | WSL / Linux / macOS     | 手書き               | 自動リンク         | —                                                | 可       | 2027-01-01 にプラグイン 5 件現行確認済み |
 | **Sheldon 導入**               | 🟢 `active`   | 🟧 `personal` | WSL / Linux             | 手書き               | setup から実行     | —                                                | 可       | 0.8.6 に固定し導入後に検証するようにした。更新は意図して版数を書き換える                                                                          |
-| **fnm 導入**                   | 🟢 `active`   | ⚪ `standard` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | Node は fnm、npm は Node 同梱。実機移行は未実施                                                                             |
-| **uv 導入**                    | 🟢 `active`   | ⚪ `standard` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | Python は uv で版と仮想環境を扱う。実機移行は未実施                                                                             |
+| **fnm 導入**                   | 🟢 `active`   | ⚪ `standard` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | Node は fnm、npm は Node 同梱。実機移行済み (2027-01-01 確認)                                                                             |
+| **uv 導入**                    | 🟢 `active`   | ⚪ `standard` | WSL / Linux             | 手書き               | 手作業実行         | —                                                | 可       | Python は uv で版と仮想環境を扱う。実機移行済み (2027-01-01 確認)                                                                             |
 | **VS Code 設定**               | 🟢 `active`   | 🟩 `additive` | Windows / WSL / Linux   | 手書き＋アプリ書換   | 自動リンク         | 手書き＋アプリ書換 / アプリ設定画面または手編集  | 可       | 拡張一覧との整合確認済み (2027-01-01)。Copilot は無効化設定のみで拡張一覧に無いのが正しい                                                                          |
 | **Windows Terminal**           | 🟢 `active`   | 🟩 `additive` | Windows                 | 手書き＋アプリ書換   | 自動リンク         | 手書き＋アプリ書換 / アプリ設定画面または手編集  | 可       | Arch プロファイルは撤去済み (2027-01-01) |
 | **Windows リンク**             | 🟢 `active`   | 🟧 `personal` | Windows                 | 手書き               | 手作業実行         | —                                                | 可       | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化済み |
@@ -56,7 +56,7 @@
 | **ホワイトリスト**             | 🟢 `active`   | 🟩 `additive` | 全環境                  | 手書き               | Git                | —                                                | 可       | 整合性検査を追加済み                                                                          |
 | **棚卸し台帳**                 | 🟢 `active`   | ⚪ `standard` | 全環境                  | 手書き               | 文書               | —                                                | 可       | 状態・標準度・生成元の正本。ファイル一覧は持たない                                            |
 | **自作コマンド**               | 🟢 `active`   | 🟧 `personal` | WSL / Linux             | 手書き               | 自動リンク         | —                                                | 可       | 2027-01-01 に全 9 件現行確認済み。ew を正とし旧名 fd は考えない |
-| **VS Code 拡張一覧**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | .local/bin/code-export / code-export で再生成    | 原則不可 | 2026-12-30 に実機と同期し棚卸し済み (45 件)。増減したら再生成する                                                          |
+| **VS Code 拡張一覧**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | bin/code-export / code-export で再生成    | 原則不可 | 2026-12-30 に実機と同期し棚卸し済み (45 件)。増減したら再生成する                                                          |
 | **Microsoft Store アプリ一覧** | 🟢 `active`   | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | 2027-01-01 に現行確認済み (6 件)。Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う |
 | **VS Code 拡張導入**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 手書き               | 手作業実行         | —                                                | 可       | 2027-01-01 に現行確認済み。Windows 側の導入スクリプトも整備済み |
 | **Stylus**                     | 🔵 `manual`   | 🟧 `personal` | ブラウザ                | 手書き               | 手作業インポート   | —                                                | 可       | 2026-12-30 に 3 件とも現行確認済み (discord.com、twitch.tv、universal)                                                                          |
@@ -75,9 +75,10 @@
 ## 個別確認が残る論点
 
 1. 手作業配置は 2026-12-30 に現行確認済みで、manual のまま明文化する。自動化はしない。
-2. 現行ディレクトリやファイルの構造、命名、配置、参照のしかたの整理。
-3. 設定値の簡潔化。
-4. 自動化にもっと寄せられるか。
+2. 設定値の簡潔化。
+3. 自動化にもっと寄せられるか。
+
+ディレクトリ構造は 2027-01-01 に整理済み。役割別を親に、設定は `config/unix/`、`config/windows/`、`config/web/`、自作コマンドは `bin/` に分けた。
 
 ## 運用
 
