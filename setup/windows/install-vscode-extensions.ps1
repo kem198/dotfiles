@@ -1,5 +1,5 @@
 ﻿# VS Code の拡張機能をインストールするスクリプト (Windows)
-# 一覧は .config/Code/extensions (Linux / WSL 側と共用)
+# 一覧は config/windows/Code/extensions (Linux / WSL 側と共用)
 #
 # 実行
 # powershell -ExecutionPolicy Bypass -File "$HOME\dotfiles\setup\windows\install-vscode-extensions.ps1"
@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 
 function main {
-    $extensionsPath = Join-Path $HOME 'dotfiles\.config\Code\extensions'
+    $extensionsPath = Join-Path $HOME 'dotfiles\config\windows\Code\extensions'
     $extensions = @(Get-Content -LiteralPath $extensionsPath | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 
     if (-not (Get-Command code -ErrorAction SilentlyContinue)) {

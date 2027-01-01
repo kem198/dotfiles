@@ -12,7 +12,7 @@ eval "$(sheldon source)"
 # Sheldon が使用できない環境では下記を有効化して設定ファイルを読み込む
 
 # # $ZSHHOME 変数を初期化
-# ZSHHOME="${HOME}/dotfiles/.config/zsh"
+# ZSHHOME="${HOME}/dotfiles/config/unix/zsh"
 
 # # $ZSHHOME がディレクトリである かつ 読込権限がある かつ 実行権限がある
 # if [ -d $ZSHHOME ] && [ -r $ZSHHOME ] && [ -x $ZSHHOME ]; then

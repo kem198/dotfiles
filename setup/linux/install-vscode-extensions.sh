@@ -18,7 +18,7 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 # https://qiita.com/mottox2/items/581869563ce5f427b5f6
 
 function main {
-    cat ~/dotfiles/.config/Code/extensions | while read -r line
+    cat ~/dotfiles/config/windows/Code/extensions | while read -r line
     do
         code --install-extension "$line"
     done
