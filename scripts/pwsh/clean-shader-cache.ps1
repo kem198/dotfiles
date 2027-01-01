@@ -80,7 +80,7 @@ foreach ($path in $targets) {
         }
         catch {
             Write-Warning "[FAILED] $($item.FullName): $($_.Exception.Message)"
-            $script:failed++
+            $failed++
         }
     }
 }

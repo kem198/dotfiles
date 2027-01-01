@@ -104,4 +104,5 @@ $failedTotal += Clean-Directory $env:TEMP
 $failedTotal += Clean-Directory "C:\Windows\Temp"
 
 Write-Host "`nCleanup finished. (Failed: $failedTotal)" -ForegroundColor Green
-if ($failedTotal -gt 0) { exit 1 }
+# 昇格したウィンドウが閉じて失敗内容が見えなくならないよう、exit ではなく throw で知らせる
+if ($failedTotal -gt 0) { throw 'いくつかのファイルの削除に失敗しました。' }
