@@ -39,6 +39,8 @@ param()
 
 $ErrorActionPreference = "Continue"
 
+$failed = 0
+
 # Cache directories
 $targets = @(
     "$env:LOCALAPPDATA\D3DSCache"
@@ -78,8 +80,11 @@ foreach ($path in $targets) {
         }
         catch {
             Write-Warning "[FAILED] $($item.FullName): $($_.Exception.Message)"
+            $script:failed++
         }
     }
 }
 
-Write-Host "`n[DONE] Shader Cache Cleanup" -ForegroundColor Cyan
+Write-Host "`n[DONE] Shader Cache Cleanup (Failed: $failed)" -ForegroundColor Cyan
+
+if ($failed -gt 0) { exit 1 }
