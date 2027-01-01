@@ -8,7 +8,7 @@ if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
 fi
 bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Run: $0"
 
-# shellcheck source=setup/linux/lib/link-lib.sh
+# shellcheck source=lib/link-lib.sh
 source "${HOME}/dotfiles/setup/linux/lib/link-lib.sh"
 parse_link_args "$@"
 
