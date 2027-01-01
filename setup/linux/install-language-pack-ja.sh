@@ -9,8 +9,8 @@ fi
 bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 
 function main {
-    # パッケージリストの取得・既存パッケージの更新
-    sudo apt-get update && sudo apt-get upgrade -y
+    # パッケージリストの取得。既存パッケージの更新 (OS 更新) はここでは行わない
+    sudo apt-get update
 
     # 日本語言語パックをインストール
     sudo apt-get install -y language-pack-ja
