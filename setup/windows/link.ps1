@@ -23,6 +23,17 @@ param()
 # エラーが発生した時点で処理を中断する
 $ErrorActionPreference = 'Stop'
 
+# リンク先の表記を比較できる形に揃える
+# UNC パスへのリンクは Target が "UNC\wsl.localhost\..." と返るため、先頭を戻す
+# 旧形式の \\wsl$\ も同じ場所を指すので \\wsl.localhost\ に寄せる
+function ConvertTo-ComparablePath {
+    param([string]$Path)
+
+    $Path = $Path -replace '^UNC\\', '\\'
+    $Path = $Path -replace '^\\\\wsl\$\\', '\\wsl.localhost\'
+    return $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path)
+}
+
 function main {
     [CmdletBinding(SupportsShouldProcess)]
     param()
@@ -123,8 +134,8 @@ function main {
                 Select-Object -First 1
         }
         if ($existing -and $existing.LinkType -eq 'SymbolicLink') {
-            $originFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($originPath)
-            $targetFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath([string]$existing.Target)
+            $originFull = ConvertTo-ComparablePath $originPath
+            $targetFull = ConvertTo-ComparablePath ([string]$existing.Target)
             if ($targetFull -eq $originFull) {
                 Write-Host "UNCHANGED: $linkPath"
                 $results += 'UNCHANGED'
