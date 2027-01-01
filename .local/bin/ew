@@ -62,6 +62,10 @@ function find_word() {
     # 辞書ファイルが存在しない場合は --init を促す
     if [[ ! -f "$DICT_FILE" ]]; then
         echo "Error: The dictionary file was not found. Please run 'ew --init' to create the dictionary file."
+        # 旧名 fd の辞書が残っている場合は移行方法を知らせる
+        if [[ -f "$HOME/.fd/dict.txt" ]]; then
+            echo "Found the old dictionary at ~/.fd/dict.txt. Move it with: mv ~/.fd ~/.ew"
+        fi
         exit 1
     fi
 
