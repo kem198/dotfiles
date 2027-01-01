@@ -203,12 +203,6 @@ function fsw() {
 
 
 ########################################
-# Laravel Sail
-########################################
-alias sail='./vendor/bin/sail'
-
-
-########################################
 # npm
 ########################################
 alias nrd='npm run dev'
@@ -236,16 +230,6 @@ alias te='trans -b :en'
 alias tree="tree --dirsfirst -I '__pycache__|node_modules'"                # 隠しファイル以外を表示
 alias treea="tree --dirsfirst -a -I '__pycache__|node_modules|.venv|.git'" # 隠しファイルを含めて表示（設定系のファイルは除外）
 alias treeaa="tree --dirsfirst -a"                                         # 隠しファイルを含めて表示
-
-
-########################################
-# venv
-########################################
-alias vmk='python3 -m venv .venv'                      # カレントディレクトリへ仮想環境を作成
-alias vmks='sudo python3 -m venv --without-pip .venv'  # システムの py を使う場合はこちら
-alias va='source .venv/bin/activate'                   # 仮想環境の有効化
-alias vd='deactivate'                                  # 仮想環境の無効化
-alias vrm='rm -r .venv'                                # 仮想環境の削除
 
 
 ########################################
@@ -363,28 +347,6 @@ case ${OSTYPE} in
                 cmd.exe /c start "http://www.google.co.jp/search?q=${words}" &>/dev/null
             }
         fi
-    ;;
-
-    # MacOS
-    darwin*)
-        # ls
-        alias ll='ls -oF'
-        alias lla='ll -a'
-
-        # Homebrew
-        BREWFILE_PATH="$HOME/dotfiles/.config/brewfile/Brewfile"
-
-        alias bbd='brew bundle dump --force --file "$BREWFILE_PATH"'       # Brewfile ファイルの生成
-        alias bbl='brew bundle list --all --force --file "$BREWFILE_PATH"' # Brewfile ファイルから一括インストール
-        alias bbc='cat "$BREWFILE_PATH"'                                   # Brewfile ファイルの表示
-
-        # date & copy
-        alias dt='date +'%F %T' | tee >(pbcopy)'         # 現在日時を yyyy-MM-dd hh:mm:ss 形式で表示 & クリップボードへ格納
-        alias dts='date +'%Y%m%d%H%M%S' | tee >(pbcopy)' # 現在日時を yyyyMMddhhmmss 形式で表示 & クリップボードへ格納
-        alias dtss='date +'%Y%m%d' | tee >(pbcopy)'      # 現在日時を yyyyMMdd 形式で表示 & クリップボードへ格納
-
-        # open
-        alias op='open'
     ;;
 
 esac
