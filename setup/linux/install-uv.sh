@@ -16,6 +16,14 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 function main {
     cd
 
+    # setup.sh から毎回呼ばれるため、導入済みなら入れ直さない。
+    local uv_bin="$HOME/.local/bin/uv"
+    if [[ -x "$uv_bin" ]]; then
+        echo "uv is already installed."
+        "$uv_bin" --version
+        return
+    fi
+
     # 公式インストーラーを一時ファイルへ落としてから実行する。
     # curl | sh は接続が切れた時に途中まで実行される恐れがあるため。
     # EXIT trap から参照するため、local にはしない。
@@ -23,7 +31,7 @@ function main {
     trap 'rm -f "$installer"' EXIT
     curl -LsSf https://astral.sh/uv/install.sh -o "$installer"
     env UV_NO_MODIFY_PATH=1 sh "$installer"
-    "$HOME/.local/bin/uv" --version
+    "$uv_bin" --version
 
     set +x
     echo

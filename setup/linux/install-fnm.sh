@@ -15,6 +15,14 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 function main {
     cd
 
+    # setup.sh から毎回呼ばれるため、導入済みなら入れ直さない。
+    local fnm_bin="${XDG_DATA_HOME:-$HOME/.local/share}/fnm/fnm"
+    if [[ -x "$fnm_bin" ]]; then
+        echo "fnm is already installed."
+        "$fnm_bin" --version
+        return
+    fi
+
     # 公式インストーラーを一時ファイルへ落としてから実行する。
     # curl | bash は接続が切れた時に途中まで実行される恐れがあるため。
     # EXIT trap から参照するため、local にはしない。
@@ -22,7 +30,7 @@ function main {
     trap 'rm -f "$installer"' EXIT
     curl -fsSL https://fnm.vercel.app/install -o "$installer"
     bash "$installer" --skip-shell
-    "${XDG_DATA_HOME:-$HOME/.local/share}/fnm/fnm" --version
+    "$fnm_bin" --version
 
     set +x
     echo
