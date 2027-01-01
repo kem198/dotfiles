@@ -29,9 +29,7 @@ $ErrorActionPreference = 'Stop'
 function ConvertTo-ComparablePath {
     param([string]$Path)
 
-    if ($Path -like 'UNC\*') {
-        $Path = '\\' + $Path.Substring(4)
-    }
+    $Path = $Path -replace '^UNC\\', '\\'
     $Path = $Path -replace '^\\\\wsl\$\\', '\\wsl.localhost\'
     return $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path)
 }
