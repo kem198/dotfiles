@@ -6,10 +6,10 @@ set -euo pipefail
 if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
     set -x
 fi
-bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
+bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Run: $0"
 
-# shellcheck source=setup/linux/link-lib.sh
-source "${HOME}/dotfiles/setup/linux/link-lib.sh"
+# shellcheck source=lib/link-lib.sh
+source "${HOME}/dotfiles/setup/linux/lib/link-lib.sh"
 parse_link_args "$@"
 
 DOTFILES_DIR="${HOME}/dotfiles"

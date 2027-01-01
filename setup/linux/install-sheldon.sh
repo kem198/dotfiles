@@ -6,7 +6,7 @@ set -euo pipefail
 if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
     set -x
 fi
-bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
+bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Run: $0"
 
 # 固定する Sheldon の版。上げる時はここだけ変える
 SHELDON_VERSION="0.8.6"
