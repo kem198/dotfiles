@@ -51,7 +51,7 @@ git の設定は実配置が WSL 側にあり、Windows 側はリンクで借り
 
 4. 直接ダウンロード (`setup/windows/download-apps.ps1`) と CapsLock のレジストリは手作業で、必要に応じて実行する。
 
-### Ubuntu (独立環境)
+### Ubuntu (WSL / 独立環境)
 
 ```shell
 # sudo と git が無ければ入れる
