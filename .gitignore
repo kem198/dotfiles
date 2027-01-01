@@ -79,6 +79,7 @@
 !setup/linux/install-sheldon.sh
 !setup/linux/install-uv.sh
 !setup/linux/install-vscode-extensions.sh
+!setup/linux/link-lib.sh
 !setup/linux/link-systemd.sh
 !setup/linux/link.sh
 !setup/linux/setup.sh
