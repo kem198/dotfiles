@@ -1,24 +1,6 @@
-<!-- omit in toc -->
 # dotfiles
 
 Windows / WSL の開発環境の設定ファイル集。
-
-<!-- omit in toc -->
-## TOC
-
-- [構成](#構成)
-- [Setup](#setup)
-    - [Ubuntu](#ubuntu)
-    - [Windows](#windows)
-    - [WSL](#wsl)
-    - [MacOS](#macos)
-- [Tips](#tips)
-    - [ホワイトリスト形式の .gitignore](#ホワイトリスト形式の-gitignore)
-    - [Git のキャッシュ削除手順](#git-のキャッシュ削除手順)
-    - [PowerShell でスクリプトを実行する](#powershell-でスクリプトを実行する)
-    - [Windows Terminal の GUID 復元手順](#windows-terminal-の-guid-復元手順)
-    - [CapsLock を F13 にする手順](#capslock-を-f13-にする手順)
-- [Reference](#reference)
 
 ## 構成
 
@@ -29,12 +11,9 @@ Windows / WSL の開発環境の設定ファイル集。
 - `config/web/` — OS に関係ないもの。Stylus の CSS など
 - `bin/` — 自作コマンド。ホーム側では `~/.local/bin` へリンクする
 - `setup/` — 導入とリンク。`setup/linux/` と `setup/windows/`
-    - `setup/linux/setup.sh` — Linux 側の入口。パッケージ、Sheldon、fnm、uv、リンク、VS Code 拡張を順に実行する
-    - `setup/linux/install-packages.sh` / `install-sheldon.sh` / `install-fnm.sh` / `install-uv.sh` / `link.sh` / `install-vscode-extensions.sh` — 入口から呼ばれる子。単独でも実行できる
+    - `setup/linux/setup.sh` — Linux 側の入口。パッケージ、Sheldon、fnm、uv、リンク、VS Code 拡張を順に実行する。子スクリプトは単独でも実行できる
     - `setup/linux/install-language-pack-ja.sh` / `link-systemd.sh` — 入口に含まれない任意実行
-    - `setup/linux/lib/` — 直接実行しない部品 (`header.sh`、`link-lib.sh`)
-    - `setup/windows/setup.ps1` — Windows 側の入口。アプリ導入、リンク作成、VS Code 拡張導入を順に実行する
-    - `setup/windows/install-apps.ps1` / `link.ps1` / `install-vscode-extensions.ps1` — 入口から呼ばれる子。単独でも実行できる
+    - `setup/windows/setup.ps1` — Windows 側の入口。アプリ導入、リンク作成、VS Code 拡張導入を順に実行する。子スクリプトは単独でも実行できる
     - `setup/windows/download-apps.ps1` / CapsLock のレジストリ — 入口に含まれない手作業
 - `scripts/` — 日常実行用スクリプト
 - `docs/inventory.md` — 台帳。対象ごとの状態と配置方法
@@ -43,15 +22,17 @@ git の設定は実配置が WSL 側にあり、Windows 側はリンクで借り
 
 ## Setup
 
-### Ubuntu
+### WSL
 
-```shell
-# sudo と git が無ければ入れる
-apt-get update && apt-get install -y sudo git
+1. 管理者権限で Windows PowerShell を起動し、WSL をインストールする。
 
-git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
-bash ~/dotfiles/setup/linux/setup.sh
-```
+    ```powershell
+    wsl --install
+    ```
+
+    - 参考) [WSL のインストール | Microsoft Learn](https://learn.microsoft.com/ja-jp/windows/wsl/install)
+
+2. WSL のホームディレクトリで Ubuntu の手順を実行する。
 
 ### Windows
 
@@ -70,21 +51,15 @@ bash ~/dotfiles/setup/linux/setup.sh
 
 4. 直接ダウンロード (`setup/windows/download-apps.ps1`) と CapsLock のレジストリは手作業で、必要に応じて実行する。
 
-### WSL
+### Ubuntu (独立環境)
 
-1. 管理者権限で Windows PowerShell を起動し、WSL をインストールする。
+```shell
+# sudo と git が無ければ入れる
+apt-get update && apt-get install -y sudo git
 
-    ```powershell
-    wsl --install
-    ```
-
-    - 参考) [WSL のインストール | Microsoft Learn](https://learn.microsoft.com/ja-jp/windows/wsl/install)
-
-2. WSL のホームディレクトリで Ubuntu の手順を実行する。
-
-### MacOS
-
-次触った時に書く。
+git clone --recursive https://github.com/kem198/dotfiles.git ~/dotfiles
+bash ~/dotfiles/setup/linux/setup.sh
+```
 
 ## Tips
 
@@ -137,6 +112,9 @@ AutoHotkey の入口として、CapsLock を F13 に割り当てる。レジス�
 戻す場合は [setup/windows/capslock-to-f13-revert.reg](setup/windows/capslock-to-f13-revert.reg) を適用して再起動する。`Scancode Map` 自体を削除するので、他のキー割り当ても一緒に消える点に注意する。手順 1 で控えた値がある場合は、その値へ戻す。
 
 ## Reference
+
+<details>
+<summary>参考文献リンク集</summary>
 
 <!-- omit in toc -->
 ### dotfiles
@@ -217,3 +195,5 @@ AutoHotkey の入口として、CapsLock を F13 に割り当てる。レジス�
 - [dotfilesのすゝめ \| kouki’s blog > CI](https://blog.kmdkuk.com/2022/07/16/dotfilesのすゝめ.html#ci)
 
 この他、処理ごとの参考文献は各スクリプトにコメントで記載しています。
+
+</details>
