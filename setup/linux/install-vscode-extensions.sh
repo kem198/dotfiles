@@ -18,10 +18,12 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 # https://qiita.com/mottox2/items/581869563ce5f427b5f6
 
 function main {
-    cat ~/dotfiles/config/windows/Code/extensions | while read -r line
-    do
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        # CRLF で保存されていた場合に備えて末尾の \r を除去し、空行は飛ばす
+        line="${line%$'\r'}"
+        [[ -z "$line" ]] && continue
         code --install-extension "$line"
-    done
+    done < ~/dotfiles/config/windows/Code/extensions
 
     set +x
     echo
