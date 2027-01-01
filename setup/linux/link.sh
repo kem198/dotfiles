@@ -61,8 +61,8 @@ function link_zsh {
     mkdir -p "$HOME/.config/zsh"
 
     # 個人設定が無ければ example をコピーする。値の入力は手作業
-    if [ ! -e ~/dotfiles/.config/zsh/local.zsh ]; then
-        cp ~/dotfiles/.config/zsh/local.zsh.example ~/dotfiles/.config/zsh/local.zsh
+    if [ ! -e "$HOME/dotfiles/.config/zsh/local.zsh" ]; then
+        cp "$HOME/dotfiles/.config/zsh/local.zsh.example" "$HOME/dotfiles/.config/zsh/local.zsh"
     fi
 
     # .zshenv のシンボリックリンクを作成
