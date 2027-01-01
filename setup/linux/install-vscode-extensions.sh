@@ -28,14 +28,14 @@ function main {
 
     # インストール済みの拡張は飛ばす。ID の大文字小文字は区別しない。
     local installed
-    installed="$(code --list-extensions | tr '[:upper:]' '[:lower:]')"
+    installed=$'\n'"$(code --list-extensions | tr '[:upper:]' '[:lower:]')"$'\n'
 
     local succeeded=0 already=0 failed=0
     while IFS= read -r line || [[ -n "$line" ]]; do
         # CRLF で保存されていた場合に備えて末尾の \r を除去し、空行は飛ばす
         line="${line%$'\r'}"
         [[ -z "$line" ]] && continue
-        if grep -qxF "$(echo "$line" | tr '[:upper:]' '[:lower:]')" <<< "$installed"; then
+        if [[ "$installed" == *$'\n'"${line,,}"$'\n'* ]]; then
             already=$((already + 1))
             continue
         fi
@@ -45,7 +45,7 @@ function main {
             echo "失敗: $line"
             failed=$((failed + 1))
         fi
-    done < ~/dotfiles/config/windows/Code/extensions
+    done < "${HOME}/dotfiles/config/windows/Code/extensions"
 
     set +x
     echo
