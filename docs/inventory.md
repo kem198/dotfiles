@@ -46,8 +46,9 @@
 | **uv 導入**                    | 🟢 `active`   | ⚪ `standard` | WSL / Linux             | 手書き               | setup から実行     | —                                                | 可       | Python は uv で版と仮想環境を扱う。実機移行済み (2027-01-01 確認)。setup.sh へ組み込み済みで、導入済みなら入れ直さない                                                                             |
 | **VS Code 設定**               | 🟢 `active`   | 🟩 `additive` | Windows / WSL / Linux   | 手書き＋アプリ書換   | 自動リンク         | 手書き＋アプリ書換 / アプリ設定画面または手編集  | 可       | 拡張一覧との整合確認済み (2027-01-01)。Copilot は無効化設定のみで拡張一覧に無いのが正しい                                                                          |
 | **Windows Terminal**           | 🟢 `active`   | 🟩 `additive` | Windows                 | 手書き＋アプリ書換   | 自動リンク         | 手書き＋アプリ書換 / アプリ設定画面または手編集  | 可       | Arch プロファイルは撤去済み (2027-01-01) |
-| **Windows リンク**             | 🟢 `active`   | 🟧 `personal` | Windows                 | 手書き               | 手作業実行         | —                                                | 可       | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化済み |
-| **winget アプリ一覧**          | 🟢 `active`   | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | Windows アプリ取得の優先経路。Windows 側の PowerShell から実行する                                  |
+| **Windows リンク**             | 🟢 `active`   | 🟧 `personal` | Windows                 | 手書き               | setup から実行         | —                                                | 可       | chezmoi へ移行せず現行骨格を維持。dry-run、バックアップ、親ディレクトリ作成、結果一覧を安全化済み |
+| **Windows セットアップ入口**   | 🟢 `active`   | 🟧 `personal` | Windows                 | 手書き               | 手作業実行         | —                                                | 可       | アプリ導入、リンク作成、VS Code 拡張導入を順に実行する。直接ダウンロードと CapsLock は手作業 (2027-01-01) |
+| **winget アプリ一覧**          | 🟢 `active`   | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | setup から実行         | —                                                | 可       | Windows アプリ取得の優先経路。Windows 側の PowerShell から実行する                                  |
 | **zsh 個人設定 example**       | 🟢 `active`   | 🟧 `personal` | WSL / Linux / macOS     | テンプレート         | 手作業生成         | —                                                | 可       | 無ければコピーだけ自動、値の入力は手作業へ統一済み (2027-01-01) |
 | **zsh 環境入口**               | 🟢 `active`   | 🟩 `additive` | WSL / Linux / macOS     | 手書き               | 自動リンク         | —                                                | 可       | XDG 方針維持                                                                                  |
 | **zsh 設定**                   | 🟢 `active`   | 🟧 `personal` | WSL / Linux / macOS     | 手書き               | 自動リンク         | —                                                | 可       | 古い初期化と alias は整理済み (gcloud、macOS 分岐、venv、Laravel Sail を撤去。macOS は使う時に組み直す) |
@@ -57,8 +58,8 @@
 | **棚卸し台帳**                 | 🟢 `active`   | ⚪ `standard` | 全環境                  | 手書き               | 文書               | —                                                | 可       | 状態・標準度・生成元の正本。ファイル一覧は持たない                                            |
 | **自作コマンド**               | 🟢 `active`   | 🟧 `personal` | WSL / Linux             | 手書き               | 自動リンク         | —                                                | 可       | 2027-01-01 に全 9 件現行確認済み。ew を正とし旧名 fd は考えない |
 | **VS Code 拡張一覧**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 生成                 | 手動インストーラー | bin/code-export / code-export で再生成    | 原則不可 | 2026-12-30 に実機と同期し棚卸し済み (45 件)。増減したら再生成する                                                          |
-| **Microsoft Store アプリ一覧** | 🟢 `active`   | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | 手作業実行         | —                                                | 可       | 2027-01-01 に現行確認済み (6 件)。Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う |
-| **VS Code 拡張導入**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 手書き               | 手作業実行         | —                                                | 可       | 2027-01-01 に現行確認済み。Windows 側の導入スクリプトも整備済み |
+| **Microsoft Store アプリ一覧** | 🟢 `active`   | ⚪ `standard` | Windows                 | 手書き一覧＋ロジック | setup から実行         | —                                                | 可       | 2027-01-01 に現行確認済み (6 件)。Store 専用・MSIX・購入ライセンス系など Store 向けアプリだけに使う |
+| **VS Code 拡張導入**           | 🟢 `active`   | ⚪ `standard` | Windows / WSL / Linux   | 手書き               | setup から実行         | —                                                | 可       | 2027-01-01 に現行確認済み。Windows 側の導入スクリプトも整備済み |
 | **Stylus**                     | 🔵 `manual`   | 🟧 `personal` | ブラウザ                | 手書き               | 手作業インポート   | —                                                | 可       | 2026-12-30 に 3 件とも現行確認済み (discord.com、twitch.tv、universal)                                                                          |
 | **VIA キーマップ**             | 🔵 `manual`   | 🟧 `personal` | Windows / macOS / Linux | エクスポート         | 手作業インポート   | VIA / VIA から再エクスポート                     | 原則不可 | 2026-12-30 に現行確認済み。Keychron K7 Max RGB のみ。NuPhy Air60 v2 は使っていないため削除                                                                          |
 | **WinMerge**                   | 🔵 `manual`   | 🟩 `additive` | Windows                 | 手書き               | 手作業配置         | —                                                | 可       | 2026-12-30 に現行確認済み                                                                                  |
@@ -76,11 +77,11 @@
 
 1. 手作業配置は 2026-12-30 に現行確認済みで、manual のまま明文化する。自動化はしない。
 2. 設定値の簡潔化。
-3. 自動化にもっと寄せられるか。
 
 ## 解決済みの論点
 
 - ディレクトリ構造は 2027-01-01 に整理済み。役割別を親に、設定は `config/unix/`、`config/windows/`、`config/web/`、自作コマンドは `bin/` に分けた。
+- 自動化は 2027-01-01 に入口寄せ済み。Linux は `setup.sh`、Windows は `setup.ps1` が入口で、手作業で残るのは manual 決定済みのものと optional と入口そのものの実行だけである。
 
 ## 運用
 
