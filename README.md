@@ -6,6 +6,7 @@ Windows / WSL の開発環境の設定ファイル集。
 <!-- omit in toc -->
 ## TOC
 
+- [構成](#構成)
 - [Setup](#setup)
     - [Ubuntu](#ubuntu)
     - [Windows](#windows)
@@ -18,6 +19,20 @@ Windows / WSL の開発環境の設定ファイル集。
     - [Windows Terminal の GUID 復元手順](#windows-terminal-の-guid-復元手順)
     - [CapsLock を F13 にする手順](#capslock-を-f13-にする手順)
 - [Reference](#reference)
+
+## 構成
+
+役割別に分け、設定の中だけ環境で分ける。
+
+- `config/unix/` — Unix 系 (WSL / Linux / macOS) の設定。zsh、sheldon、git、systemd、xremap、brewfile
+- `config/windows/` — Windows の設定。Code、Microsoft.WindowsTerminal、WindowsPowerShell、autohotkey、VIA、WinMerge
+- `config/web/` — OS に関係ないもの。Stylus の CSS など
+- `bin/` — 自作コマンド。ホーム側では `~/.local/bin` へリンクする
+- `setup/` — 導入とリンク。`setup/linux/` と `setup/windows/`
+- `scripts/` — 日常実行用スクリプト
+- `docs/inventory.md` — 台帳。対象ごとの状態と配置方法
+
+git の設定は実配置が WSL 側にあり、Windows 側はリンクで借りている。
 
 ## Setup
 
