@@ -15,10 +15,13 @@
     - Reports deleted cache size
 #>
 
+[CmdletBinding(SupportsShouldProcess = $true)]
+param()
+
 $ErrorActionPreference = "Continue"
 
-# Set to $true for preview without deleting anything
-$DryRun = $false
+# Preview without deleting: .\clean-browser-cache.ps1 -WhatIf
+$script:failed = 0
 
 function Get-DirectorySize {
     param([string]$Path)
@@ -50,6 +53,7 @@ function Format-Size {
 }
 
 function Remove-CacheDirectory {
+    [CmdletBinding(SupportsShouldProcess = $true)]
     param([string]$Path)
 
     if (!(Test-Path -LiteralPath $Path)) {
@@ -59,8 +63,7 @@ function Remove-CacheDirectory {
     $before = Get-DirectorySize $Path
 
     try {
-        if ($DryRun) {
-            Write-Host "[DRY RUN] $Path" -ForegroundColor Yellow
+        if (-not $PSCmdlet.ShouldProcess($Path, "Delete cache")) {
             return $before
         }
 
@@ -72,6 +75,7 @@ function Remove-CacheDirectory {
         return $before
     }
     catch {
+        $script:failed++
         Write-Warning "Failed: $Path"
         Write-Warning "Reason: $($_.Exception.Message)"
         return [long]0
@@ -176,8 +180,8 @@ $browserConfigs = @(
 
 Write-Host "`nBrowser Cache Cleanup" -ForegroundColor Cyan
 
-if ($DryRun) {
-    Write-Host "MODE: DRY RUN" -ForegroundColor Yellow
+if ($WhatIfPreference) {
+    Write-Host "MODE: WHATIF (no deletion)" -ForegroundColor Yellow
 }
 else {
     Write-Host "MODE: DELETE" -ForegroundColor Green
@@ -195,3 +199,6 @@ foreach ($browser in $browserConfigs) {
 Write-Host "`n========================================" -ForegroundColor Cyan
 Write-Host " Cleanup finished" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
+
+Write-Host "Failed: $script:failed"
+if ($script:failed -gt 0) { exit 1 }

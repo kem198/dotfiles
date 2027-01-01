@@ -6,6 +6,9 @@
 
 #Requires -Version 5.1
 
+[CmdletBinding(SupportsShouldProcess = $true)]
+param()
+
 $ErrorActionPreference = "Continue"
 
 # ========================================
@@ -23,6 +26,7 @@ if (-not $isAdmin) {
     Write-Host "Requesting administrator privileges..." -ForegroundColor Yellow
 
     $arguments = '-NoLogo -NoProfile -NoExit -ExecutionPolicy Bypass -File "{0}"' -f $PSCommandPath
+    if ($WhatIfPreference) { $arguments += ' -WhatIf' }
 
     try {
         $process = Start-Process `
@@ -48,6 +52,7 @@ Write-Host "Administrator: True" -ForegroundColor Green
 # ========================================
 
 function Clean-Directory {
+    [CmdletBinding(SupportsShouldProcess = $true)]
     param([string]$Path)
 
     Write-Host "`n=== $Path ===" -ForegroundColor Cyan
@@ -68,11 +73,13 @@ function Clean-Directory {
         $target = $item.FullName
 
         try {
-            Remove-Item -LiteralPath $target `
-                -Recurse -Force -ErrorAction Stop
+            if ($PSCmdlet.ShouldProcess($target, "Delete")) {
+                Remove-Item -LiteralPath $target `
+                    -Recurse -Force -ErrorAction Stop
 
-            Write-Host "[DELETED] $target" -ForegroundColor Green
-            $success++
+                Write-Host "[DELETED] $target" -ForegroundColor Green
+                $success++
+            }
         }
         catch {
             Write-Host "[FAILED] $target" -ForegroundColor Red
@@ -84,13 +91,18 @@ function Clean-Directory {
     Write-Host "`nResult:"
     Write-Host "Deleted: $success" -ForegroundColor Green
     Write-Host "Failed:  $failed" -ForegroundColor Red
+
+    return $failed
 }
 
 # ========================================
 # Execute
 # ========================================
 
-Clean-Directory $env:TEMP
-Clean-Directory "C:\Windows\Temp"
+$failedTotal = 0
+$failedTotal += Clean-Directory $env:TEMP
+$failedTotal += Clean-Directory "C:\Windows\Temp"
 
-Write-Host "`nCleanup finished." -ForegroundColor Green
+Write-Host "`nCleanup finished. (Failed: $failedTotal)" -ForegroundColor Green
+# 昇格したウィンドウが閉じて失敗内容が見えなくならないよう、exit ではなく throw で知らせる
+if ($failedTotal -gt 0) { throw 'いくつかのファイルの削除に失敗しました。' }
