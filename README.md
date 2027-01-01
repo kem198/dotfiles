@@ -6,19 +6,26 @@ Windows / WSL の開発環境の設定ファイル集。
 
 役割別に分け、設定の中だけ環境で分ける。
 
+### 設定 (`config/`)
+
 - `config/unix/` — Unix 系 (WSL / Linux / macOS) の設定。zsh、sheldon、git、systemd、xremap、brewfile
 - `config/windows/` — Windows の設定。Code、Microsoft.WindowsTerminal、WindowsPowerShell、autohotkey、VIA、WinMerge
 - `config/web/` — OS に関係ないもの。Stylus の CSS など
-- `bin/` — 自作コマンド。ホーム側では `~/.local/bin` へリンクする
-- `setup/` — 導入とリンク。`setup/linux/` と `setup/windows/`
-    - `setup/linux/setup.sh` — Linux 側の入口。パッケージ、Sheldon、fnm、uv、リンク、VS Code 拡張を順に実行する。子スクリプトは単独でも実行できる
-    - `setup/linux/install-language-pack-ja.sh` / `link-systemd.sh` — 入口に含まれない任意実行
-    - `setup/windows/setup.ps1` — Windows 側の入口。アプリ導入、リンク作成、VS Code 拡張導入を順に実行する。子スクリプトは単独でも実行できる
-    - `setup/windows/download-apps.ps1` / CapsLock のレジストリ — 入口に含まれない手作業
-- `scripts/` — 日常実行用スクリプト
-- `docs/inventory.md` — 台帳。対象ごとの状態と配置方法
 
 git の設定は実配置が WSL 側にあり、Windows 側はリンクで借りている。
+
+### 導入とリンク (`setup/`)
+
+- `setup/linux/setup.sh` — Linux 側の入口。パッケージ、Sheldon、fnm、uv、リンク、VS Code 拡張を順に実行する。子スクリプトは単独でも実行できる
+- `setup/linux/install-language-pack-ja.sh` / `link-systemd.sh` — 入口に含まれない任意実行
+- `setup/windows/setup.ps1` — Windows 側の入口。アプリ導入、リンク作成、VS Code 拡張導入を順に実行する。子スクリプトは単独でも実行できる
+- `setup/windows/download-apps.ps1` / CapsLock のレジストリ — 入口に含まれない手作業
+
+### その他
+
+- `bin/` — 自作コマンド。ホーム側では `~/.local/bin` へリンクする
+- `scripts/` — 日常実行用スクリプト
+- `docs/inventory.md` — 台帳。対象ごとの状態と配置方法
 
 ## Setup
 
