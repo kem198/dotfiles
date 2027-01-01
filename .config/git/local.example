@@ -6,3 +6,9 @@
 # Windows の例:
 # [credential]
 #         helper = manager
+# macOS の例:
+# [credential]
+#         helper = osxkeychain
+# Linux / WSL の例 (一定時間だけメモリに保持する):
+# [credential]
+#         helper = cache
