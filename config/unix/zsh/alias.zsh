@@ -235,24 +235,6 @@ case ${OSTYPE} in
     # Linux
     # msys は Win 環境上で Git Bash を立ち上げたときの $OSTYPE
     linux* | msys*)
-        # apt
-        alias upgrade='\
-            set -x && \
-            sudo apt-get update && \
-            sudo apt-get upgrade -y && \
-            sudo apt-get autoremove -y && \
-            sudo apt-get autoclean -y && \
-            set +x'
-
-        alias dist-upgrade='\
-            set -x && \
-            sudo apt-get update && \
-            sudo apt-get upgrade -y && \
-            sudo apt-get dist-upgrade -y && \
-            sudo apt-get autoremove -y && \
-            sudo apt-get autoclean -y && \
-            set +x'
-
         # WSL
         if uname -r | grep -i 'microsoft' > /dev/null ; then
 
@@ -269,15 +251,6 @@ case ${OSTYPE} in
             alias dt='date +'%F %T' | tee >(clip.exe)'         # 現在日時を yyyy-MM-dd hh:mm:ss 形式で表示 & クリップボードへ格納
             alias dts='date +'%Y%m%d%H%M%S' | tee >(clip.exe)' # 現在日時を yyyyMMddhhmmss 形式で表示 & クリップボードへ格納
             alias dtss='date +'%Y%m%d' | tee >(clip.exe)'      # 現在日時を yyyyMMdd 形式で表示 & クリップボードへ格納
-
-            # hostname & copy
-            alias hi='hostname -I | tee >(clip.exe)' # ホスト（WSL 環境）の IP アドレスを表示 & クリップボードへ格納
-
-            # ls & copy
-            # 作業ディレクトリのファイル一覧をコピーするエイリアス
-            # WSL で標準出力したマルチバイト文字（UTF-8）を clip.exe へ渡すと文字化けしてしまうため Shift-JIS へ変換してから渡す
-            # 参考: https://scrapbox.io/takker/clip.exeで日本語をコピーすると文字化けするようになった
-            alias lc='ls -1A | iconv -f UTF8 -t SJIS | clip.exe'
 
             # wslpath
             alias wpu='wslpath -u' # パス変換: Windows → WSL（Win のパスは '' で囲む）
