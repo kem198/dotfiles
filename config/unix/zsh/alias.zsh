@@ -135,12 +135,6 @@ alias abbr-init='rm "$ABBR_USER_ABBREVIATIONS_FILE" && abbr -q import-aliases'
 
 
 ########################################
-# C
-########################################
-alias a='./a.out'
-
-
-########################################
 # Docker
 ########################################
 alias dst='sudo service docker status'                              # Docker デーモンの起動状況を確認
@@ -296,9 +290,6 @@ case ${OSTYPE} in
             # WSL で標準出力したマルチバイト文字（UTF-8）を clip.exe へ渡すと文字化けしてしまうため Shift-JIS へ変換してから渡す
             # 参考: https://scrapbox.io/takker/clip.exeで日本語をコピーすると文字化けするようになった
             alias lc='ls -1A | iconv -f UTF8 -t SJIS | clip.exe'
-
-            # seq & copy
-            alias seq100='seq -w 1 100 | tee >(clip.exe)' # 001 ～ 100 を表示 & クリップボードへ格納
 
             # wslpath
             alias wpu='wslpath -u' # パス変換: Windows → WSL（Win のパスは '' で囲む）
