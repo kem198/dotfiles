@@ -29,9 +29,7 @@
             "id": "User.find"
         }
     ],
-    "autoHideWindow": false,
     "copyFormatting": "none",
-    "copyOnSelect": false,
     "defaultProfile": "{2c4de342-38b7-51cf-b940-2309a097f518}",
     "initialCols": 140,
     "initialPosition": "1390,518",
@@ -76,44 +74,34 @@
                 "face": "HackGen Console",
                 "size": 11
             },
-            "historySize": 20000,
-            "opacity": 100
+            "historySize": 20000
         },
         "list": 
         [
             {
                 "colorScheme": "KeM Terminal",
                 "guid": "{2c4de342-38b7-51cf-b940-2309a097f518}",
-                "hidden": false,
                 "name": "Ubuntu",
                 "source": "Windows.Terminal.Wsl"
             },
             {
                 "colorScheme": "Solarized Dark",
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-                "hidden": false,
                 "name": "Windows PowerShell"
             },
             {
-                "altGrAliasing": true,
-                "closeOnExit": "automatic",
                 "colorScheme": "Solarized Dark",
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
                 "cursorShape": "bar",
                 "elevate": true,
                 "guid": "{441efb7a-1c9e-4b97-ba89-a11f4052d109}",
-                "hidden": false,
                 "historySize": 9001,
                 "icon": "ms-appx:///ProfileIcons/{61c54bbd-c2c6-5271-96e7-009a87ff44bf}.png",
                 "name": "Windows PowerShell: Admin",
-                "padding": "8, 8, 8, 8",
-                "snapOnInput": true,
-                "startingDirectory": "%USERPROFILE%",
-                "useAcrylic": false
+                "startingDirectory": "%USERPROFILE%"
             },
             {
                 "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
-                "hidden": false,
                 "name": "\u30b3\u30de\u30f3\u30c9 \u30d7\u30ed\u30f3\u30d7\u30c8"
             },
             {
@@ -124,14 +112,13 @@
             },
             {
                 "guid": "{4ff56d04-d9cf-57ea-bae2-ad396374e7e3}",
-                "hidden": false,
+                "hidden": true,
                 "name": "Ubuntu 22.04.5 LTS",
                 "source": "CanonicalGroupLimited.Ubuntu22.04LTS_79rhkp1fndgsc"
             },
             {
                 "colorScheme": "One Half Dark",
                 "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
-                "hidden": false,
                 "name": "Git Bash",
                 "source": "Git"
             }
@@ -164,6 +151,5 @@
         }
     ],
     "tabSwitcherMode": "disabled",
-    "themes": [],
     "windowingBehavior": "useAnyExisting"
 }
