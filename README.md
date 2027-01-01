@@ -16,6 +16,7 @@ Windows / WSL の開発環境の設定ファイル集。
     - [Git のキャッシュ削除手順](#git-のキャッシュ削除手順)
     - [PowerShell でスクリプトを実行する](#powershell-でスクリプトを実行する)
     - [Windows Terminal の GUID 復元手順](#windows-terminal-の-guid-復元手順)
+    - [CapsLock を F13 にする手順](#capslock-を-f13-にする手順)
 - [Reference](#reference)
 
 ## Setup
@@ -97,6 +98,21 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 2. `新しいプロファイルを追加します` を選択する。
 3. `プロファイルを複製する` から `Ubuntu` など目的のプロファイルを選んで `複製` をクリックする。
 4. 複製されたプロファイルの GUID を既存のプロファイルへ記述する。
+
+### CapsLock を F13 にする手順
+
+AutoHotkey の入口として、CapsLock を F13 に割り当てる。レジストリ変更なので、適用前に現在の `Scancode Map` の有無を確認し、戻し方を把握してから行う。
+
+1. 現在の値を確認する。管理者権限の PowerShell で次を実行し、値が表示されれば控える (何も表示されなければ未設定)。
+
+    ```powershell
+    Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map' -ErrorAction SilentlyContinue
+    ```
+
+2. [setup/windows/capslock-to-f13.reg](setup/windows/capslock-to-f13.reg) をダブルクリックして適用する (管理者権限の確認が出る)。
+3. 再起動する。再起動後に CapsLock が F13 として効く。
+
+戻す場合は [setup/windows/capslock-to-f13-revert.reg](setup/windows/capslock-to-f13-revert.reg) を適用して再起動する。`Scancode Map` 自体を削除するので、他のキー割り当ても一緒に消える点に注意する。手順 1 で控えた値がある場合は、その値へ戻す。
 
 ## Reference
 
