@@ -14,40 +14,40 @@
 # すべてのディレクトリ
 !*/
 
-# .config/
-!.config/Code/extensions
-!.config/Code/User/snippets/markdown.json
-!.config/Code/User/keybindings.json
-!.config/Code/User/settings.json
-!.config/Microsoft.WindowsTerminal/LocalState/settings.json
-!.config/VIA/Keymap-K7 Max RGB-20-19-45.json
-!.config/WinMerge/wmignore.flt
-!.config/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
-!.config/autohotkey/libs/IMEv2.ahk
-!.config/autohotkey/libs/SendKey.ahk
-!.config/autohotkey/modules/alt-ime.ahk
-!.config/autohotkey/modules/app.ahk
-!.config/autohotkey/modules/common.ahk
-!.config/autohotkey/modules/jis.ahk
-!.config/autohotkey/kems-ahk.ahk
-!.config/autohotkey/kems-ahk-jis.ahk
-!.config/brewfile/Brewfile
-!.config/git/config
-!.config/git/ignore
-!.config/git/local.example
-!.config/sheldon/plugins.toml
-!.config/systemd/user/xremap.service.example
-!.config/xremap/config.yml
-!.config/web/stylus/discord.com.css
-!.config/web/stylus/twitch.tv.css
-!.config/web/stylus/universal.css
-!.config/web/youtube/live/css4obs.txt
-!.config/zsh/.zshrc
-!.config/zsh/alias.zsh
-!.config/zsh/env.zsh
-!.config/zsh/local.zsh.example
-!.config/zsh/option.sync.zsh
-!.config/zsh/theme.sync.zsh
+# config/
+!config/windows/Code/extensions
+!config/windows/Code/User/snippets/markdown.json
+!config/windows/Code/User/keybindings.json
+!config/windows/Code/User/settings.json
+!config/windows/Microsoft.WindowsTerminal/LocalState/settings.json
+!config/windows/VIA/Keymap-K7 Max RGB-20-19-45.json
+!config/windows/WinMerge/wmignore.flt
+!config/windows/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
+!config/windows/autohotkey/libs/IMEv2.ahk
+!config/windows/autohotkey/libs/SendKey.ahk
+!config/windows/autohotkey/modules/alt-ime.ahk
+!config/windows/autohotkey/modules/app.ahk
+!config/windows/autohotkey/modules/common.ahk
+!config/windows/autohotkey/modules/jis.ahk
+!config/windows/autohotkey/kems-ahk.ahk
+!config/windows/autohotkey/kems-ahk-jis.ahk
+!config/unix/brewfile/Brewfile
+!config/unix/git/config
+!config/unix/git/ignore
+!config/unix/git/local.example
+!config/unix/sheldon/plugins.toml
+!config/unix/systemd/user/xremap.service.example
+!config/unix/xremap/config.yml
+!config/web/stylus/discord.com.css
+!config/web/stylus/twitch.tv.css
+!config/web/stylus/universal.css
+!config/web/youtube/live/css4obs.txt
+!config/unix/zsh/.zshrc
+!config/unix/zsh/alias.zsh
+!config/unix/zsh/env.zsh
+!config/unix/zsh/local.zsh.example
+!config/unix/zsh/option.sync.zsh
+!config/unix/zsh/theme.sync.zsh
 
 # .github/
 !.github/workflows/ci.yml
@@ -55,16 +55,16 @@
 # docs/
 !docs/inventory.md
 
-# .local/
-!.local/bin/acd
-!.local/bin/cj
-!.local/bin/code-export
-!.local/bin/docker-clean
-!.local/bin/docker-ls-all
-!.local/bin/ew
-!.local/bin/ffmpeg-all
-!.local/bin/hr
-!.local/bin/moda
+# bin/
+!bin/acd
+!bin/cj
+!bin/code-export
+!bin/docker-clean
+!bin/docker-ls-all
+!bin/ew
+!bin/ffmpeg-all
+!bin/hr
+!bin/moda
 
 #scripts/
 !scripts/pwsh/clean-browser-cache.ps1
@@ -94,5 +94,5 @@
 !AGENTS.md
 !.gitattributes
 !.gitignore
-!.zshenv
+!config/unix/zsh/.zshenv
 !README.md

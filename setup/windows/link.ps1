@@ -67,29 +67,29 @@ function main {
     $DOTFILES_HOME = "$WSL_HOME\dotfiles"
 
     # .bashrc
-    $linkHash["${DOTFILES_HOME}\.config\zsh\alias.zsh"] = '~\.bashrc'
+    $linkHash["${DOTFILES_HOME}\config\unix\zsh\alias.zsh"] = '~\.bashrc'
 
     # develop
     # $linkHash["${WSL_HOME}\works\develop"] = '~\works\develop'
 
     # Code
-    $linkHash["${DOTFILES_HOME}\.config\Code\User\snippets"]         = '~\AppData\Roaming\Code\User\snippets'
-    $linkHash["${DOTFILES_HOME}\.config\Code\User\keybindings.json"] = '~\AppData\Roaming\Code\User\keybindings.json'
-    $linkHash["${DOTFILES_HOME}\.config\Code\User\settings.json"]    = '~\AppData\Roaming\Code\User\settings.json'
+    $linkHash["${DOTFILES_HOME}\config\windows\Code\User\snippets"]         = '~\AppData\Roaming\Code\User\snippets'
+    $linkHash["${DOTFILES_HOME}\config\windows\Code\User\keybindings.json"] = '~\AppData\Roaming\Code\User\keybindings.json'
+    $linkHash["${DOTFILES_HOME}\config\windows\Code\User\settings.json"]    = '~\AppData\Roaming\Code\User\settings.json'
 
     # Microsoft.WindowsTerminal
-    $linkHash["${DOTFILES_HOME}\.config\Microsoft.WindowsTerminal\LocalState\settings.json"] = '~\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'
+    $linkHash["${DOTFILES_HOME}\config\windows\Microsoft.WindowsTerminal\LocalState\settings.json"] = '~\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'
 
     # WindowsPowerShell
-    $linkHash["${DOTFILES_HOME}\.config\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"] = '~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1'
+    $linkHash["${DOTFILES_HOME}\config\windows\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"] = '~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1'
 
     # autohotkey
-    $linkHash["${DOTFILES_HOME}\.config\autohotkey\kems-ahk.ahk"] = '~\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\kems-ahk.ahk'
+    $linkHash["${DOTFILES_HOME}\config\windows\autohotkey\kems-ahk.ahk"] = '~\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\kems-ahk.ahk'
 
     # git
-    $linkHash["${DOTFILES_HOME}\.config\git\config"] = '~\.config\git\config'
-    $linkHash["${DOTFILES_HOME}\.config\git\ignore"] = '~\.config\git\ignore'
-    $linkHash["${DOTFILES_HOME}\.config\git\local"]  = '~\.config\git\local'
+    $linkHash["${DOTFILES_HOME}\config\unix\git\config"] = '~\.config\git\config'
+    $linkHash["${DOTFILES_HOME}\config\unix\git\ignore"] = '~\.config\git\ignore'
+    $linkHash["${DOTFILES_HOME}\config\unix\git\local"]  = '~\.config\git\local'
 
 
     ########################################

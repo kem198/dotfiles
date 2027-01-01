@@ -17,11 +17,11 @@ DOTFILES_DIR="${HOME}/dotfiles"
 function link_systemd {
     # 個人設定が無ければ example をコピーする。ユーザー名の入力は手作業
     copy_if_missing \
-        "$DOTFILES_DIR/.config/systemd/user/xremap.service.example" \
-        "$DOTFILES_DIR/.config/systemd/user/xremap.service"
+        "$DOTFILES_DIR/config/unix/systemd/user/xremap.service.example" \
+        "$DOTFILES_DIR/config/unix/systemd/user/xremap.service"
 
     make_link \
-        "$DOTFILES_DIR/.config/systemd/user/xremap.service" \
+        "$DOTFILES_DIR/config/unix/systemd/user/xremap.service" \
         "$HOME/.config/systemd/user/xremap.service"
 }
 

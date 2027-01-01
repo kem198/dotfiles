@@ -15,22 +15,22 @@ parse_link_args "$@"
 DOTFILES_DIR="${HOME}/dotfiles"
 
 function link_code {
-    make_link "$DOTFILES_DIR/.config/Code/User/settings.json" "$HOME/.config/Code/User/settings.json"
-    make_link "$DOTFILES_DIR/.config/Code/User/keybindings.json" "$HOME/.config/Code/User/keybindings.json"
-    make_link "$DOTFILES_DIR/.config/Code/User/snippets/markdown.json" "$HOME/.config/Code/User/snippets/markdown.json"
+    make_link "$DOTFILES_DIR/config/windows/Code/User/settings.json" "$HOME/.config/Code/User/settings.json"
+    make_link "$DOTFILES_DIR/config/windows/Code/User/keybindings.json" "$HOME/.config/Code/User/keybindings.json"
+    make_link "$DOTFILES_DIR/config/windows/Code/User/snippets/markdown.json" "$HOME/.config/Code/User/snippets/markdown.json"
 }
 
 function link_git {
     # 個人設定が無ければ example をコピーする。値の入力は手作業
-    copy_if_missing "$DOTFILES_DIR/.config/git/local.example" "$DOTFILES_DIR/.config/git/local"
+    copy_if_missing "$DOTFILES_DIR/config/unix/git/local.example" "$DOTFILES_DIR/config/unix/git/local"
 
-    make_link "$DOTFILES_DIR/.config/git/config" "$HOME/.config/git/config"
-    make_link "$DOTFILES_DIR/.config/git/local" "$HOME/.config/git/local"
-    make_link "$DOTFILES_DIR/.config/git/ignore" "$HOME/.config/git/ignore"
+    make_link "$DOTFILES_DIR/config/unix/git/config" "$HOME/.config/git/config"
+    make_link "$DOTFILES_DIR/config/unix/git/local" "$HOME/.config/git/local"
+    make_link "$DOTFILES_DIR/config/unix/git/ignore" "$HOME/.config/git/ignore"
 }
 
 function link_myscripts {
-    local dotfiles_bin="$DOTFILES_DIR/.local/bin"
+    local dotfiles_bin="$DOTFILES_DIR/bin"
     local local_bin="$HOME/.local/bin"
 
     # 自作コマンドすべてへ実行権限を付与
@@ -47,23 +47,23 @@ function link_myscripts {
 }
 
 function link_sheldon {
-    make_link "$DOTFILES_DIR/.config/sheldon/plugins.toml" "$HOME/.config/sheldon/plugins.toml"
+    make_link "$DOTFILES_DIR/config/unix/sheldon/plugins.toml" "$HOME/.config/sheldon/plugins.toml"
 }
 
 function link_xremap {
-    make_link "$DOTFILES_DIR/.config/xremap/config.yml" "$HOME/.config/xremap/config.yml"
+    make_link "$DOTFILES_DIR/config/unix/xremap/config.yml" "$HOME/.config/xremap/config.yml"
 }
 
 function link_zsh {
     # 個人設定が無ければ example をコピーする。値の入力は手作業
-    copy_if_missing "$DOTFILES_DIR/.config/zsh/local.zsh.example" "$DOTFILES_DIR/.config/zsh/local.zsh"
+    copy_if_missing "$DOTFILES_DIR/config/unix/zsh/local.zsh.example" "$DOTFILES_DIR/config/unix/zsh/local.zsh"
 
-    make_link "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
+    make_link "$DOTFILES_DIR/config/unix/zsh/.zshenv" "$HOME/.zshenv"
 
     # 対象を明示する。example はテンプレートなのでリンクしない
     local name
     for name in .zshrc alias.zsh env.zsh local.zsh option.sync.zsh theme.sync.zsh; do
-        make_link "$DOTFILES_DIR/.config/zsh/$name" "$HOME/.config/zsh/$name"
+        make_link "$DOTFILES_DIR/config/unix/zsh/$name" "$HOME/.config/zsh/$name"
     done
 }
 
