@@ -61,7 +61,7 @@
 !.local/bin/code-export
 !.local/bin/docker-clean
 !.local/bin/docker-ls-all
-!.local/bin/fd
+!.local/bin/ew
 !.local/bin/ffmpeg-all
 !.local/bin/hr
 !.local/bin/moda
