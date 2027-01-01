@@ -8,8 +8,7 @@ Windows 側のセットアップ入口。
 実行 (管理者権限の Windows PowerShell):
 powershell -ExecutionPolicy Bypass -File "$HOME\dotfiles\setup\windows\setup.ps1"
 
--WhatIf を付けると、リンク作成だけ予定表示になる。
-アプリ導入と拡張導入は導入済みを飛ばす作りのため、そのまま実行する。
+-WhatIf を付けると、アプリ導入と拡張導入は飛ばし、リンク作成は予定表示だけになる。
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param()
@@ -36,16 +35,22 @@ function main {
     }
 
     Write-Step 'Install apps (winget / Microsoft Store)'
-    & (Join-Path $PSScriptRoot 'install-apps.ps1')
+    if ($PSCmdlet.ShouldProcess('winget / Microsoft Store apps', 'Install')) {
+        & (Join-Path $PSScriptRoot 'install-apps.ps1')
+    }
 
     Write-Step 'Create symbolic links'
     & (Join-Path $PSScriptRoot 'link.ps1') -WhatIf:$WhatIfPreference
 
     Write-Step 'Install VS Code extensions'
     # winget で入れた直後は PATH が古いことがあるため読み直す
-    $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
-        [Environment]::GetEnvironmentVariable('Path', 'User')
-    if (Get-Command code -ErrorAction SilentlyContinue) {
+    $env:Path = [Environment]::ExpandEnvironmentVariables(
+        [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
+        [Environment]::GetEnvironmentVariable('Path', 'User'))
+    if (-not $PSCmdlet.ShouldProcess('VS Code extensions', 'Install')) {
+        # -WhatIf の時は拡張導入も飛ばす
+    }
+    elseif (Get-Command code -ErrorAction SilentlyContinue) {
         & (Join-Path $PSScriptRoot 'install-vscode-extensions.ps1')
     }
     else {
