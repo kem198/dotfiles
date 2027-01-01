@@ -68,3 +68,36 @@ jobs:
             setup/linux/setup.sh
           ! grep -RIn '^set -x$' setup/linux
           ! grep -Eq 'curl\.exe.*http://' setup/windows/download-apps.ps1
+
+      - name: Check links in temporary HOME
+        run: |
+          tmp_home="$(mktemp -d)"
+          cp -a "$GITHUB_WORKSPACE" "$tmp_home/dotfiles"
+          export HOME="$tmp_home"
+
+          # dry-run では何も作らない
+          bash "$HOME/dotfiles/setup/linux/link.sh" --dry-run
+          test ! -e "$HOME/.config"
+          test ! -e "$HOME/.zshenv"
+
+          # 既存ファイルは退避してからリンクする
+          mkdir -p "$HOME/.config/git"
+          echo "existing" > "$HOME/.config/git/config"
+          bash "$HOME/dotfiles/setup/linux/link.sh"
+          test -L "$HOME/.config/git/config"
+          ls "$HOME/.config/git/"config.bak.* > /dev/null
+          test -L "$HOME/.zshenv"
+          test -L "$HOME/.local/bin/ew"
+          test -e "$HOME/.config/zsh/local.zsh"
+
+          # 2 回目は変更なしで、退避も増えない
+          backups_before="$(find "$HOME" -name '*.bak.*' | wc -l)"
+          output="$(bash "$HOME/dotfiles/setup/linux/link.sh")"
+          echo "$output"
+          backups_after="$(find "$HOME" -name '*.bak.*' | wc -l)"
+          test "$backups_before" = "$backups_after"
+          ! echo "$output" | grep -E '^(LINKED|BACKUP|COPIED):'
+
+          bash "$HOME/dotfiles/setup/linux/link-systemd.sh" --dry-run
+          bash "$HOME/dotfiles/setup/linux/link-systemd.sh"
+          test -L "$HOME/.config/systemd/user/xremap.service"

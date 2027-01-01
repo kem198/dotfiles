@@ -8,22 +8,27 @@ if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
 fi
 bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 
+# shellcheck source=setup/linux/link-lib.sh
+source "${HOME}/dotfiles/setup/linux/link-lib.sh"
+parse_link_args "$@"
+
+DOTFILES_DIR="${HOME}/dotfiles"
+
 function link_systemd {
-    mkdir -p ~/.config/systemd/user
+    # 個人設定が無ければ example をコピーする。ユーザー名の入力は手作業
+    copy_if_missing \
+        "$DOTFILES_DIR/.config/systemd/user/xremap.service.example" \
+        "$DOTFILES_DIR/.config/systemd/user/xremap.service"
 
-    # cp
-    # .giticonfig.local のテンプレートファイルを作成
-    if [ ! -e ~/dotfiles/.config/systemd/user/xremap.service ]; then
-        cp ~/dotfiles/.config/systemd/user/xremap.service.example ~/dotfiles/.config/systemd/user/xremap.service
-    fi
-
-    # make symlink
-    ln -sf "$HOME/dotfiles/.config/systemd/user/xremap.service" "$HOME/.config/systemd/user/"
+    make_link \
+        "$DOTFILES_DIR/.config/systemd/user/xremap.service" \
+        "$HOME/.config/systemd/user/xremap.service"
 }
 
 function main {
     link_systemd
 
+    link_summary
     set +x
     echo
     echo "Finished: $0"
