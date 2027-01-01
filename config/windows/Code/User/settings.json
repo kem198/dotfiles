@@ -91,7 +91,6 @@
 
   // cSpell
   "cSpell.userWords": [
-    "archlinux",
     "AUTOINCREMENT",
     "autoload",
     "Cacheable",
@@ -102,7 +101,6 @@
     "daisyui",
     "datetime",
     "dircolors",
-    "discordbot",
     "dont",
     "dotfiles",
     "drawio",
@@ -124,7 +122,6 @@
     "kenknepa198",
     "koseki",
     "kotaro",
-    "laravel",
     "lastmod",
     "lucide",
     "markdowntable",
@@ -137,10 +134,8 @@
     "mytheme",
     "nabeatsu",
     "nextjs",
-    "noconfirm",
     "noto",
     "openjtalk",
-    "pacman",
     "pagedown",
     "pageup",
     "PIXI",
@@ -160,10 +155,7 @@
     "todos",
     "tseslint",
     "tsumughi",
-    "udemy",
     "VOICEVOX",
-    "vsnotes",
-    "vuejs",
     "wslconfig",
     "xremap",
     "zundamon"
