@@ -17,9 +17,10 @@ function main {
     cd
 
     # setup.sh から毎回呼ばれるため、導入済みなら入れ直さない。
-    if [[ -x "$HOME/.local/bin/uv" ]]; then
+    local uv_bin="$HOME/.local/bin/uv"
+    if [[ -x "$uv_bin" ]]; then
         echo "uv is already installed."
-        "$HOME/.local/bin/uv" --version
+        "$uv_bin" --version
         return
     fi
 
@@ -30,7 +31,7 @@ function main {
     trap 'rm -f "$installer"' EXIT
     curl -LsSf https://astral.sh/uv/install.sh -o "$installer"
     env UV_NO_MODIFY_PATH=1 sh "$installer"
-    "$HOME/.local/bin/uv" --version
+    "$uv_bin" --version
 
     set +x
     echo
