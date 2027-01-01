@@ -10,7 +10,7 @@
 - キーマップ置き換えは Mac 等の Emacs コマンド再現であり、入口だけ CapsLock → F13 にする。
 - XDG Base Directory は Linux / WSL の配置規約として扱う。Windows アプリ設定の保存場所とは分ける。
 - chezmoi 等へ全面移行せず、今の骨格を維持してリンク処理を安全化する。
-- README は入口とし、詳細は `docs/` へ分ける。棚卸し台帳は `docs/inventory.md` を正本とする。
+- README は入口と詳細を 1 枚で持ち、`docs/` へ分けない。棚卸し台帳は `docs/inventory.md` を正本とする。
 - ライセンスは付けない。第三者由来のコードや設定断片は、表示を個別に確認する。
 
 ## 構成の扱い
