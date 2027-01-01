@@ -11,12 +11,16 @@ $PSNativeCommandUseErrorActionPreference = $false
 
 function main {
     $extensionsPath = Join-Path $HOME 'dotfiles\.config\Code\extensions'
-    $extensions = @(Get-Content -LiteralPath $extensionsPath | Where-Object { $_ -ne '' })
+    $extensions = @(Get-Content -LiteralPath $extensionsPath | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+
+    if (-not (Get-Command code -ErrorAction SilentlyContinue)) {
+        throw 'code コマンドが見つかりません。VS Code をインストールして PATH を通してください。'
+    }
 
     # インストール済みの拡張は飛ばす
     $installed = @(code --list-extensions)
     if ($LASTEXITCODE -ne 0) {
-        throw 'code --list-extensions に失敗しました。VS Code の code コマンドが PATH にあるか確認してください。'
+        throw 'code --list-extensions に失敗しました。'
     }
 
     $index = 0
