@@ -14,21 +14,7 @@ fi
 function init {
     : Initialize
 
-    # パッケージアップデート
-    : Update packages
-    if (type "pacman"); then
-        : Exists pacman
-        : Update packages
-        sudo pacman -Syu --noconfirm
-    elif (type "apt-get"); then
-        : Exists apt-get
-        : Update packages
-        sudo apt-get update && sudo apt-get upgrade -y
-    else
-        : Supported package managers not exists
-        : Abort setup
-        exit
-    fi
+    # OS 更新 (apt-get upgrade) はセットアップと分けて手作業で行う
 
     # dotfiles がなければ clone する。既存の checkout は自動更新せず、その版のまま使う。
     : Clone dotfiles if missing

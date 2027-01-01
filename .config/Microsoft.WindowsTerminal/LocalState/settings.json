@@ -89,15 +89,6 @@
                 "source": "Windows.Terminal.Wsl"
             },
             {
-                "colorScheme": "KeM Terminal",
-                "commandline": "C:\\WINDOWS\\system32\\wsl.exe -d Arch",
-                "guid": "{e112ad46-48b5-4b4e-8232-8c1eb9e83ead}",
-                "hidden": false,
-                "icon": "https://store-images.s-microsoft.com/image/apps.11817.13871330709152445.46e943f6-9e99-410e-9e95-f2a34eda8868.23dd7620-73c3-4195-bec6-39320ab1b05b?h=210",
-                "name": "Arch Linux",
-                "startingDirectory": "~"
-            },
-            {
                 "colorScheme": "Solarized Dark",
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
                 "hidden": false,
