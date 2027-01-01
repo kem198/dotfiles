@@ -29,6 +29,10 @@ Windows / WSL の開発環境の設定ファイル集。
 - `config/web/` — OS に関係ないもの。Stylus の CSS など
 - `bin/` — 自作コマンド。ホーム側では `~/.local/bin` へリンクする
 - `setup/` — 導入とリンク。`setup/linux/` と `setup/windows/`
+    - `setup/linux/setup.sh` — Linux 側の入口。パッケージ、Sheldon、fnm、uv、リンクを順に実行する
+    - `setup/linux/install-packages.sh` / `install-sheldon.sh` / `install-fnm.sh` / `install-uv.sh` / `link.sh` — 入口から呼ばれる子。単独でも実行できる
+    - `setup/linux/install-vscode-extensions.sh` / `install-language-pack-ja.sh` / `link-systemd.sh` — 入口に含まれない任意実行
+    - `setup/linux/lib/` — 直接実行しない部品 (`header.sh`、`link-lib.sh`)
 - `scripts/` — 日常実行用スクリプト
 - `docs/inventory.md` — 台帳。対象ごとの状態と配置方法
 

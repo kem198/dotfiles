@@ -6,7 +6,7 @@ set -euo pipefail
 if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
     set -x
 fi
-bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
+bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Run: $0"
 
 function main {
     # パッケージリストの取得。既存パッケージの更新 (OS 更新) はここでは行わない

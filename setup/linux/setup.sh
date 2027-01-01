@@ -71,7 +71,7 @@ function main {
     init
 
     # ヘッダー出力
-    bash "${HOME}/dotfiles/setup/linux/header.sh" "Start setup"
+    bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Start setup"
 
     # 環境情報を表示
     show_environment
@@ -90,7 +90,7 @@ function main {
 
     # 完了メッセージを出力
     set +x
-    bash "${HOME}/dotfiles/setup/linux/header.sh" "Setup completed"
+    bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Setup completed"
     echo
     echo "Please enter your [user.email] and [user.name] for Git."
     echo "  $ vim ~/.config/git/local"

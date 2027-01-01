@@ -6,7 +6,7 @@ set -euo pipefail
 if [[ "${DOTFILES_DEBUG:-}" == "1" ]]; then
     set -x
 fi
-bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
+bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Run: $0"
 
 # VS Code の拡張機能をインストールするスクリプト
 # VS Code の拡張機能リストを1行ずつ変数へ代入して code コマンドでインストールする。
