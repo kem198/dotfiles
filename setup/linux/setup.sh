@@ -88,6 +88,10 @@ function main {
     # シンボリックリンクを作成
     bash "${HOME}/dotfiles/setup/linux/link.sh"
 
+    # VS Code 拡張を入れる (code が無ければ飛ばす。失敗しても完了案内は出す)
+    bash "${HOME}/dotfiles/setup/linux/install-vscode-extensions.sh" ||
+        echo "VS Code 拡張導入に失敗したものがあります。上の集計を確認してください。"
+
     # 完了メッセージを出力
     set +x
     bash "${HOME}/dotfiles/setup/linux/lib/header.sh" "Setup completed"
