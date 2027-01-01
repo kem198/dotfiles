@@ -86,6 +86,7 @@
 !setup/windows/capslock-to-f13.reg
 !setup/windows/download-apps.ps1
 !setup/windows/install-apps.ps1
+!setup/windows/install-vscode-extensions.ps1
 !setup/windows/link.ps1
 
 # /
