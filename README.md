@@ -103,10 +103,10 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 
 AutoHotkey の入口として、CapsLock を F13 に割り当てる。レジストリ変更なので、適用前に現在の `Scancode Map` の有無を確認し、戻し方を把握してから行う。
 
-1. 現在の値を確認する。管理者権限の PowerShell で次を実行し、値があれば控える (無ければ未設定)。
+1. 現在の値を確認する。管理者権限の PowerShell で次を実行し、値が表示されれば控える (何も表示されなければ未設定)。
 
     ```powershell
-    Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map'
+    Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map' -ErrorAction SilentlyContinue
     ```
 
 2. [setup/windows/capslock-to-f13.reg](setup/windows/capslock-to-f13.reg) をダブルクリックして適用する (管理者権限の確認が出る)。
