@@ -21,7 +21,7 @@ https://www.javadrive.jp/command/dir/index8.html
 # Common
 ########################################
 # 開発ディレクトリへ移動
-function dev(){
+function dv(){
     cd $env:USERPROFILE\Works\Develop
 }
 
@@ -33,38 +33,6 @@ function which($cmdname) {
 # open コマンド（https://tex2e.github.io/blog/powershell/open）
 Set-Alias open Invoke-Item
 Set-Alias op Invoke-Item
-
-# ls
-# 作業ディレクトリのファイル一覧をコピーする
-function lc() {
-    # プロセス内のエンコードを Shift-JIS へ変更する
-    # デフォルトでは US-ASCII で出力してしまい文字化けするため
-    # 参考: https://www.vwnet.jp/Windows/PowerShell/CharCode.htm
-    $OutputEncoding = [console]::OutputEncoding
-
-    Get-ChildItem -Name | clip.exe
-}
-
-
-########################################
-# venv
-########################################
-# 仮想環境の作成
-function vmk(){
-    python -m venv .venv
-}
-
-# 仮想環境の削除
-function vrm(){
-    Remove-Item .venv -Recurse
-}
-
-# 仮想環境の有効化
-Set-Alias va '.venv/Scripts/activate'
-
-# 仮想環境の削除
-Set-Alias vd deactivate
-
 
 ########################################
 # winget
