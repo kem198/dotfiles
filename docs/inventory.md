@@ -49,7 +49,7 @@
 | 対象 | OS | 配置方法 | 確認事項 |
 | --- | --- | --- | --- |
 | **Stylus** | ブラウザ | 手作業インポート | 3 件 (discord.com、twitch.tv、universal) |
-| **VIA キーマップ** | Windows / macOS / Linux | 手作業インポート | エクスポート。Keychron K7 Max RGB のみ。手編集しない |
+| **VIA キーマップ** | Windows / macOS / Linux | 手作業インポート | VIA から再エクスポートする。Keychron K7 Max RGB のみ。手編集しない |
 | **WinMerge** | Windows | 手作業配置 | — |
 | **YouTube / OBS CSS** | Windows / ブラウザ | 手作業配置 | — |
 | **直接ダウンロード** | Windows | 手作業実行 | winget / Store に無いものだけ (ChangeKey、すじこ、HackGen、Noto Sans JP) |
@@ -78,5 +78,5 @@
 ## 運用
 
 - 既存対象のファイル追加・修正では、台帳の更新は不要。
-- 新しい対象を増やした時、状態・配置方法が変わった時だけ更新する。
+- 新しい対象を増やした時、状態・配置方法・確認事項が変わった時だけ更新する。
 - 状態が変わったら、該当するセクションへ行を移す。
