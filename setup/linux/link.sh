@@ -60,6 +60,11 @@ function link_xremap {
 function link_zsh {
     mkdir -p "$HOME/.config/zsh"
 
+    # 個人設定が無ければ example をコピーする。値の入力は手作業
+    if [ ! -e ~/dotfiles/.config/zsh/local.zsh ]; then
+        cp ~/dotfiles/.config/zsh/local.zsh.example ~/dotfiles/.config/zsh/local.zsh
+    fi
+
     # .zshenv のシンボリックリンクを作成
     # 環境に存在する可能性があるのでバックアップのオプションを指定する
     ln -s --suffix=".bak.$(date +%Y%m%d%H%M%S)" ~/dotfiles/.zshenv ~/
@@ -81,12 +86,13 @@ function main {
     link_git
     link_myscripts
     link_sheldon
-    link_xremap
     link_zsh
 
-    # 環境ごとの実行
+    # 環境ごとの実行。xremap は独立 Ubuntu 用で WSL ではリンクしない
     if [[ "$(uname -r)" == *microsoft* ]]; then
         link_wsl
+    else
+        link_xremap
     fi
 
     set +x
