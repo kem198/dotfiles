@@ -24,6 +24,9 @@ param()
 $ErrorActionPreference = 'Stop'
 
 function main {
+    [CmdletBinding(SupportsShouldProcess)]
+    param()
+
     ########################################
     # 連想配列を宣言
     ########################################
@@ -116,8 +119,7 @@ function main {
         # 切れたリンクは Get-Item / Test-Path で見えないため、親ディレクトリの一覧から探す
         $existing = $null
         if (Test-Path $linkDir) {
-            $existing = Get-ChildItem -LiteralPath $linkDir -Force |
-                Where-Object { $_.Name -eq $linkName } |
+            $existing = Get-ChildItem -LiteralPath $linkDir -Filter $linkName -Force |
                 Select-Object -First 1
         }
         if ($existing -and $existing.LinkType -eq 'SymbolicLink') {
@@ -130,7 +132,7 @@ function main {
             }
         }
 
-        if (-not $WhatIfPreference) {
+        if ($PSCmdlet.ShouldProcess($linkPath, "Create symbolic link to $originPath")) {
             # 親ディレクトリが無ければ作る
             if (!(Test-Path $linkDir)) {
                 New-Item -ItemType Directory -Path $linkDir -Force > $null
@@ -145,7 +147,6 @@ function main {
                 }
                 Write-Host "BACKUP  : $linkPath is found. Moved to $linkPathBackup"
                 Move-Item -LiteralPath $linkPath -Destination $linkPathBackup
-                $results += 'BACKUP'
             }
 
             # シンボリックリンクを作成
@@ -153,7 +154,6 @@ function main {
             Write-Host "COMPLETE: Linked $linkPath => $originPath"
             $results += 'COMPLETE'
         } else {
-            Write-Host "WOULD LINK: $linkPath => $originPath"
             $results += 'WHATIF'
         }
     }
