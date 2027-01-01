@@ -202,8 +202,6 @@ function fsw() {
 }
 
 
-
-
 ########################################
 # npm
 ########################################
@@ -232,8 +230,6 @@ alias te='trans -b :en'
 alias tree="tree --dirsfirst -I '__pycache__|node_modules'"                # 隠しファイル以外を表示
 alias treea="tree --dirsfirst -a -I '__pycache__|node_modules|.venv|.git'" # 隠しファイルを含めて表示（設定系のファイルは除外）
 alias treeaa="tree --dirsfirst -a"                                         # 隠しファイルを含めて表示
-
-
 
 
 ########################################
@@ -352,7 +348,6 @@ case ${OSTYPE} in
             }
         fi
     ;;
-
 
 esac
 
