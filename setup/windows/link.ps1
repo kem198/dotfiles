@@ -16,6 +16,10 @@ WSL2 のディレクトリ上にある bat ファイルを Win 側から実行�
 ########################################>
 
 
+# -WhatIf で変更せずに予定だけ表示できる
+[CmdletBinding(SupportsShouldProcess)]
+param()
+
 # エラーが発生した時点で処理を中断する
 $ErrorActionPreference = 'Stop'
 
@@ -90,6 +94,8 @@ function main {
     ########################################
     # シンボリックリンクを作成
     ########################################
+    $results = @()
+
     foreach ($key in $linkHash.Keys) {
         # 連想配列のキーを原本ファイルパスとして初期化
         $originPath = $key
@@ -102,26 +108,54 @@ function main {
         # 原本ファイルパスが存在しなかったらループをスキップする
         if (!(Test-Path $originPath)) {
             Write-Host "SKIP    : $originPath is not found."
+            $results += 'SKIP'
             continue
         }
 
-        # 作成先へリンク以外のファイルが存在していたらバックアップする
-        # リンクである場合は分岐せずに New-Item の処理で上書きする
-        if ((Test-Path $linkPath) -and (!((Get-ItemProperty $linkPath).Mode.Substring(5, 1) -eq 'l'))) {
-            $linkPathBackup = $linkPath + '.org'
-
-            Write-Host "BACKUP  : $linkPath is found. Copied to $linkPathBackup"
-            Move-Item $linkPath $linkPathBackup
-
-            # FIXME:
-            # バックアップ処理には Copy-Item ではなく Move-Item を使用している。
-            # Copy-Item でバックアップ対象のファイルを複製後にシンボリックリンクで上書きする処理工程にしたかったが、
-            # New-Item は -Force オプションでディレクトリを上書きできないようなため。
+        # 既に同じリンクなら何もしない
+        $existing = Get-Item $linkPath -Force -ErrorAction SilentlyContinue
+        if ($existing -and $existing.LinkType -eq 'SymbolicLink') {
+            $originFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($originPath)
+            $targetFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath([string]$existing.Target)
+            if ($targetFull -eq $originFull) {
+                Write-Host "UNCHANGED: $linkPath"
+                $results += 'UNCHANGED'
+                continue
+            }
         }
 
-        # シンボリックリンクを作成
-        New-Item -Value $originPath -Path $linkDir -Name $linkName -ItemType SymbolicLink -Force > $null
-        Write-Host "COMPLETE: Linked $linkPath => $originPath"
+        if (-not $WhatIfPreference) {
+            # 親ディレクトリが無ければ作る
+            if (!(Test-Path $linkDir)) {
+                New-Item -ItemType Directory -Path $linkDir -Force > $null
+            }
+
+            # 作成先へリンク以外のもの、または別のリンクが存在していたら退避する
+            # 退避先が既にあれば日時を付けて上書きしない
+            if (Test-Path $linkPath) {
+                $linkPathBackup = $linkPath + '.org'
+                if (Test-Path $linkPathBackup) {
+                    $linkPathBackup = $linkPath + '.org.' + (Get-Date -Format 'yyyyMMddHHmmss')
+                }
+                Write-Host "BACKUP  : $linkPath is found. Moved to $linkPathBackup"
+                Move-Item $linkPath $linkPathBackup
+                $results += 'BACKUP'
+            }
+
+            # シンボリックリンクを作成
+            New-Item -Value $originPath -Path $linkDir -Name $linkName -ItemType SymbolicLink -Force > $null
+            Write-Host "COMPLETE: Linked $linkPath => $originPath"
+            $results += 'COMPLETE'
+        } else {
+            Write-Host "WOULD LINK: $linkPath => $originPath"
+            $results += 'WHATIF'
+        }
+    }
+
+    Write-Host ''
+    Write-Host "Results: $($results.Count) items"
+    $results | Group-Object | ForEach-Object {
+        Write-Host "  $($_.Count) $($_.Name)"
     }
 }
 
