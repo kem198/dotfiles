@@ -6,15 +6,6 @@ export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 
 
 ########################################
-# gcloud
-########################################
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
-# The next line enables shell command completion for gcloud.
-if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
-
-
-########################################
 # ls
 ########################################
 # ファイルの種類で色分け
@@ -55,28 +46,3 @@ fi
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=243"
 
 
-########################################
-# Load by environment
-########################################
-case ${OSTYPE} in
-    # for Linux
-    linux*)
-        # for WSL
-        if uname -r | grep -i 'microsoft' > /dev/null ; then
-            # Win 環境の環境変数を WSL 環境へ複製
-            # export PATH="$PATH:$Path"
-        fi
-    ;;
-
-    # for MacOS
-    darwin*)
-        # bin_M1
-        export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin"
-
-        # bin
-        export PATH="$PATH:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin"
-
-        # Postgres.app
-        export PATH="$PATH:/Applications/Postgres.app/Contents/Versions/latest/bin"
-    ;;
-esac
