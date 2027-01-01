@@ -40,7 +40,9 @@ function link_myscripts {
 
     local file
     for file in "$dotfiles_bin"/*; do
-        make_link "$file" "$local_bin/$(basename "$file")"
+        if [[ -f "$file" ]]; then
+            make_link "$file" "$local_bin/$(basename "$file")"
+        fi
     done
 }
 
@@ -58,12 +60,15 @@ function link_zsh {
 
     make_link "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
 
+    # 隠しファイルも対象にする
     local file
+    shopt -s dotglob
     for file in "$DOTFILES_DIR/.config/zsh"/*; do
         if [[ -f "$file" ]]; then
             make_link "$file" "$HOME/.config/zsh/$(basename "$file")"
         fi
     done
+    shopt -u dotglob
 }
 
 function link_wsl {

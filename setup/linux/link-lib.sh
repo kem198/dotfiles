@@ -15,7 +15,9 @@ function link_summary {
         echo "Dry run: nothing was changed."
     fi
     echo "Results: ${#LINK_RESULTS[@]} items"
-    printf '%s\n' "${LINK_RESULTS[@]}" | cut -d: -f1 | sort | uniq -c | sed 's/^ */  /'
+    if [[ ${#LINK_RESULTS[@]} -gt 0 ]]; then
+        printf '%s\n' "${LINK_RESULTS[@]}" | cut -d: -f1 | sort | uniq -c | sed 's/^ */  /'
+    fi
 }
 
 # 親ディレクトリを作る。dry-run では作らない
