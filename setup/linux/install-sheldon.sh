@@ -19,13 +19,14 @@ function main {
         installer="$(mktemp)"
         trap 'rm -f "$installer"' EXIT
         curl --proto '=https' -fLsS https://rossmacarthur.github.io/install/crate.sh -o "$installer"
-        bash "$installer" --repo rossmacarthur/sheldon --tag "$SHELDON_VERSION" --to ~/.local/bin
+        bash "$installer" --repo rossmacarthur/sheldon --tag "$SHELDON_VERSION" --to "${HOME}/.local/bin"
     fi
 
     # 入っている版が固定した版と合うか確認する
     local installed
-    installed="$(~/.local/bin/sheldon --version)"
-    if [[ "$installed" != *"$SHELDON_VERSION"* ]]; then
+    installed="$("${HOME}/.local/bin/sheldon" --version)"
+    # 出力は "sheldon 0.8.6" の形。末尾の版だけを取り出して比べる
+    if [[ "${installed##* }" != "$SHELDON_VERSION" ]]; then
         echo "Sheldon の版が固定値と違う: 入っているのは $installed、固定値は $SHELDON_VERSION" >&2
         echo "更新する場合は ~/.local/bin/sheldon を消して再実行する" >&2
         exit 1
