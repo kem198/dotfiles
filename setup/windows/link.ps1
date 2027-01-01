@@ -113,7 +113,13 @@ function main {
         }
 
         # 既に同じリンクなら何もしない
-        $existing = Get-Item $linkPath -Force -ErrorAction SilentlyContinue
+        # 切れたリンクは Get-Item / Test-Path で見えないため、親ディレクトリの一覧から探す
+        $existing = $null
+        if (Test-Path $linkDir) {
+            $existing = Get-ChildItem -LiteralPath $linkDir -Force |
+                Where-Object { $_.Name -eq $linkName } |
+                Select-Object -First 1
+        }
         if ($existing -and $existing.LinkType -eq 'SymbolicLink') {
             $originFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($originPath)
             $targetFull = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath([string]$existing.Target)
@@ -132,13 +138,13 @@ function main {
 
             # 作成先へリンク以外のもの、または別のリンクが存在していたら退避する
             # 退避先が既にあれば日時を付けて上書きしない
-            if (Test-Path $linkPath) {
+            if ($existing) {
                 $linkPathBackup = $linkPath + '.org'
-                if (Test-Path $linkPathBackup) {
+                if (Test-Path -LiteralPath $linkPathBackup) {
                     $linkPathBackup = $linkPath + '.org.' + (Get-Date -Format 'yyyyMMddHHmmss')
                 }
                 Write-Host "BACKUP  : $linkPath is found. Moved to $linkPathBackup"
-                Move-Item $linkPath $linkPathBackup
+                Move-Item -LiteralPath $linkPath -Destination $linkPathBackup
                 $results += 'BACKUP'
             }
 
