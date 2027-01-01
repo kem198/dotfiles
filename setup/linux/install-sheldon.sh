@@ -15,7 +15,7 @@ function main {
     if [ ! -e ~/.local/bin/sheldon ]; then
         # https://sheldon.cli.rs/Installation.html
         # インストーラーは一時ファイルへ落としてから実行する
-        local installer
+        # EXIT trap から参照するため、local にはしない。
         installer="$(mktemp)"
         trap 'rm -f "$installer"' EXIT
         curl --proto '=https' -fLsS https://rossmacarthur.github.io/install/crate.sh -o "$installer"
