@@ -12,7 +12,10 @@
 #   ======================================...
 
 function hr {
-    yes '=' | head -n "$(tput cols)" | tr -d '\n' | awk '1'
+    # 非 TTY や TERM 未設定では tput が失敗するので 80 桁に倒す
+    local cols
+    cols="$(tput cols 2>/dev/null || echo 80)"
+    yes '=' | head -n "$cols" | tr -d '\n' | awk '1'
 }
 
 function main {
