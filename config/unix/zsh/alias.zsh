@@ -184,14 +184,6 @@ function fsw() {
 }
 
 
-########################################
-# npm
-########################################
-alias nrd='npm run dev'
-alias nrb='npm run build'
-alias nrs='npm run start'
-alias nrl='npm run lint'
-
 
 ########################################
 # pwgen
