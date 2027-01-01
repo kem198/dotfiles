@@ -42,7 +42,6 @@ catf() {
 
 # cd
 alias dot='cd ~/dotfiles'
-alias dev='cd ~/works/repos/dev'
 alias dv='cd ~/works/repos/dev'
 alias pj='cd ~/works/repos/pj'
 alias note='cd ~/works/notes'
@@ -50,10 +49,6 @@ alias gr='cd "$(git rev-parse --show-toplevel)"'
 
 # clear
 alias c='clear'
-
-# curl
-alias wttr="curl wttr.in/${WTTR_LOCALE}"
-alias wttrs="curl 'wttr.in/${WTTR_LOCALE}?0Q'"
 
 # date
 alias dt="date +'%F %T'"         # 現在日時を yyyy-MM-dd hh:mm:ss 形式で表示
@@ -65,10 +60,6 @@ alias dtss="date +'%Y%m%d'"      # 現在日時を yyyyMMdd 形式で表示
 # $ ja man ls
 alias ja='env LANG=ja_JP.UTF-8'
 alias en='env LANG=en_US.UTF-8'
-
-# diff
-alias diffy='diff -ry --exclude=.git --color'
-alias diffys='diffy --suppress-common-lines'
 
 # grep
 # 環境変数での色設定 (export GREP_OPTIONS="--color=auto") は
@@ -92,9 +83,6 @@ alias lla='ls -alhG --file-type --color=auto --time-style=long-iso --group-direc
 
 # pwd
 pwdh() { [[ "$PWD" == "$HOME"* ]] && echo "~${PWD#$HOME}" || echo "$PWD"; }
-
-# seq
-alias seq100='seq -w 1 100' # 001 ～ 100 を表示
 
 # source
 alias ss="source $XDG_CONFIG_HOME/zsh/.zshrc"
@@ -147,12 +135,6 @@ alias abbr-init='rm "$ABBR_USER_ABBREVIATIONS_FILE" && abbr -q import-aliases'
 
 
 ########################################
-# C
-########################################
-alias a='./a.out'
-
-
-########################################
 # Docker
 ########################################
 alias dst='sudo service docker status'                              # Docker デーモンの起動状況を確認
@@ -202,14 +184,6 @@ function fsw() {
 }
 
 
-########################################
-# npm
-########################################
-alias nrd='npm run dev'
-alias nrb='npm run build'
-alias nrs='npm run start'
-alias nrl='npm run lint'
-
 
 ########################################
 # pwgen
@@ -235,10 +209,6 @@ alias treeaa="tree --dirsfirst -a"                                         # 隠
 ########################################
 # zsh
 ########################################
-# zmv
-alias zmvw='noglob zmv -W'   # 置換
-alias zmvnw='noglob zmv -nW' # 置換プレビュー
-
 # 配信モード
 # theme.zsh で設定している zsh プロンプト表示について以下へ再設定する。
 #
@@ -265,24 +235,6 @@ case ${OSTYPE} in
     # Linux
     # msys は Win 環境上で Git Bash を立ち上げたときの $OSTYPE
     linux* | msys*)
-        # apt
-        alias upgrade='\
-            set -x && \
-            sudo apt-get update && \
-            sudo apt-get upgrade -y && \
-            sudo apt-get autoremove -y && \
-            sudo apt-get autoclean -y && \
-            set +x'
-
-        alias dist-upgrade='\
-            set -x && \
-            sudo apt-get update && \
-            sudo apt-get upgrade -y && \
-            sudo apt-get dist-upgrade -y && \
-            sudo apt-get autoremove -y && \
-            sudo apt-get autoclean -y && \
-            set +x'
-
         # WSL
         if uname -r | grep -i 'microsoft' > /dev/null ; then
 
@@ -299,18 +251,6 @@ case ${OSTYPE} in
             alias dt='date +'%F %T' | tee >(clip.exe)'         # 現在日時を yyyy-MM-dd hh:mm:ss 形式で表示 & クリップボードへ格納
             alias dts='date +'%Y%m%d%H%M%S' | tee >(clip.exe)' # 現在日時を yyyyMMddhhmmss 形式で表示 & クリップボードへ格納
             alias dtss='date +'%Y%m%d' | tee >(clip.exe)'      # 現在日時を yyyyMMdd 形式で表示 & クリップボードへ格納
-
-            # hostname & copy
-            alias hi='hostname -I | tee >(clip.exe)' # ホスト（WSL 環境）の IP アドレスを表示 & クリップボードへ格納
-
-            # ls & copy
-            # 作業ディレクトリのファイル一覧をコピーするエイリアス
-            # WSL で標準出力したマルチバイト文字（UTF-8）を clip.exe へ渡すと文字化けしてしまうため Shift-JIS へ変換してから渡す
-            # 参考: https://scrapbox.io/takker/clip.exeで日本語をコピーすると文字化けするようになった
-            alias lc='ls -1A | iconv -f UTF8 -t SJIS | clip.exe'
-
-            # seq & copy
-            alias seq100='seq -w 1 100 | tee >(clip.exe)' # 001 ～ 100 を表示 & クリップボードへ格納
 
             # wslpath
             alias wpu='wslpath -u' # パス変換: Windows → WSL（Win のパスは '' で囲む）
