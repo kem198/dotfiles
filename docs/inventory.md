@@ -76,11 +76,11 @@
 ## 個別確認が残る論点
 
 1. 手作業配置は 2026-12-30 に現行確認済みで、manual のまま明文化する。自動化はしない。
-2. 設定値の簡潔化。
 
 ## 解決済みの論点
 
 - ディレクトリ構造は 2027-01-01 に整理済み。役割別を親に、設定は `config/unix/`、`config/windows/`、`config/web/`、自作コマンドは `bin/` に分けた。
+- 設定値の簡潔化は 2027-01-01 に判定済み。zsh alias、Windows Terminal、PowerShell プロファイル、VS Code 辞書の使っていないものを撤去し、Git ignore は現行確認済みで変更なし。
 - 自動化は 2027-01-01 に入口寄せ済み。Linux は `setup.sh`、Windows は `setup.ps1` が入口で、手作業で残るのは manual 決定済みのものと optional と入口そのものの実行だけである。
 
 ## 運用
