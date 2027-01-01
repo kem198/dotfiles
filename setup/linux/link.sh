@@ -34,7 +34,7 @@ function link_myscripts {
     local local_bin="$HOME/.local/bin"
 
     # 自作コマンドすべてへ実行権限を付与
-    if [[ "$DRY_RUN" != "1" ]]; then
+    if [[ "${DRY_RUN:-0}" != "1" ]]; then
         chmod -R +x "$dotfiles_bin"
     fi
 
@@ -60,15 +60,11 @@ function link_zsh {
 
     make_link "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
 
-    # 隠しファイルも対象にする
-    local file
-    shopt -s dotglob
-    for file in "$DOTFILES_DIR/.config/zsh"/*; do
-        if [[ -f "$file" ]]; then
-            make_link "$file" "$HOME/.config/zsh/$(basename "$file")"
-        fi
+    # 対象を明示する。example はテンプレートなのでリンクしない
+    local name
+    for name in .zshrc alias.zsh env.zsh local.zsh option.sync.zsh theme.sync.zsh; do
+        make_link "$DOTFILES_DIR/.config/zsh/$name" "$HOME/.config/zsh/$name"
     done
-    shopt -u dotglob
 }
 
 function link_wsl {

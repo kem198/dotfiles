@@ -3,6 +3,7 @@
 # 呼び出し側で DRY_RUN (1 なら変更しない) を設定する。
 
 LINK_RESULTS=()
+LINK_REPORTED_DIRS=()
 
 function link_report {
     LINK_RESULTS+=("$1")
@@ -27,6 +28,14 @@ function ensure_dir {
         return 0
     fi
     if [[ "${DRY_RUN:-0}" == "1" ]]; then
+        # 同じディレクトリの予定は 1 回だけ出す
+        local reported
+        for reported in "${LINK_REPORTED_DIRS[@]}"; do
+            if [[ "$reported" == "$dir" ]]; then
+                return 0
+            fi
+        done
+        LINK_REPORTED_DIRS+=("$dir")
         link_report "WOULD CREATE DIR: $dir"
         return 0
     fi
@@ -41,11 +50,11 @@ function copy_if_missing {
         link_report "UNCHANGED: $dst (already exists)"
         return 0
     fi
+    ensure_dir "$(dirname "$dst")"
     if [[ "${DRY_RUN:-0}" == "1" ]]; then
         link_report "WOULD COPY: $src -> $dst"
         return 0
     fi
-    ensure_dir "$(dirname "$dst")"
     cp "$src" "$dst"
     link_report "COPIED: $src -> $dst"
 }
@@ -61,6 +70,7 @@ function make_link {
         return 0
     fi
 
+    ensure_dir "$(dirname "$dst")"
     if [[ "${DRY_RUN:-0}" == "1" ]]; then
         if [[ -e "$dst" || -L "$dst" ]]; then
             link_report "WOULD BACKUP AND LINK: $dst -> $src"
@@ -70,7 +80,6 @@ function make_link {
         return 0
     fi
 
-    ensure_dir "$(dirname "$dst")"
     if [[ -e "$dst" || -L "$dst" ]]; then
         local backup="${dst}.bak.$(date +%Y%m%d%H%M%S)"
         mv "$dst" "$backup"
