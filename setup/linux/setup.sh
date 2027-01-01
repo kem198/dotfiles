@@ -82,6 +82,8 @@ function main {
     # アプリケーションのインストール
     bash "${HOME}/dotfiles/setup/linux/install-packages.sh"
     bash "${HOME}/dotfiles/setup/linux/install-sheldon.sh"
+    bash "${HOME}/dotfiles/setup/linux/install-fnm.sh"
+    bash "${HOME}/dotfiles/setup/linux/install-uv.sh"
 
     # シンボリックリンクを作成
     bash "${HOME}/dotfiles/setup/linux/link.sh"

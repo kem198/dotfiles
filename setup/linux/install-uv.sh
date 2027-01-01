@@ -16,6 +16,13 @@ bash "${HOME}/dotfiles/setup/linux/header.sh" "Run: $0"
 function main {
     cd
 
+    # setup.sh から毎回呼ばれるため、導入済みなら入れ直さない。
+    if [[ -x "$HOME/.local/bin/uv" ]]; then
+        echo "uv is already installed."
+        "$HOME/.local/bin/uv" --version
+        return
+    fi
+
     # 公式インストーラーを一時ファイルへ落としてから実行する。
     # curl | sh は接続が切れた時に途中まで実行される恐れがあるため。
     # EXIT trap から参照するため、local にはしない。
